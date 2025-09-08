@@ -25,9 +25,14 @@ function EventsList() {
 
   useEffect(() => {
     try {
-      const storedEvents = localStorage.getItem(storageKey);
+      const storedEventsRaw = localStorage.getItem(storageKey);
+      const storedEvents = storedEventsRaw ? JSON.parse(storedEventsRaw) : null;
+
       if (storedEvents) {
-        setEvents(JSON.parse(storedEvents));
+         // Filter default events to exclude any that have been deleted and stored.
+         const deletedEventIds = new Set(storedEvents.map((e: { id: number; deleted?: boolean }) => e.deleted ? e.id : null).filter(Boolean));
+         const mergedEvents = eventsData.filter(event => !deletedEventIds.has(event.id));
+         setEvents(mergedEvents);
       } else {
         // Initialize with default data if nothing is in localStorage
         setEvents(eventsData);
@@ -39,20 +44,18 @@ function EventsList() {
     }
   }, []);
 
-  useEffect(() => {
-    if (events.length > 0 || localStorage.getItem(storageKey)) {
-        try {
-            localStorage.setItem(storageKey, JSON.stringify(events));
-        } catch (error) {
-            console.error("Failed to save events to localStorage", error);
-        }
-    }
-  }, [events]);
-
-
   const handleDelete = (id: number) => {
     const updatedEvents = events.filter(event => event.id !== id);
     setEvents(updatedEvents);
+
+    try {
+        const storedEventsRaw = localStorage.getItem(storageKey);
+        const storedEvents = storedEventsRaw ? JSON.parse(storedEventsRaw) : [];
+        const updatedStoredEvents = [...storedEvents.filter((e: {id: number}) => e.id !== id), {id, deleted: true}];
+        localStorage.setItem(storageKey, JSON.stringify(updatedStoredEvents));
+    } catch (error) {
+        console.error("Failed to save deleted event to localStorage", error);
+    }
   };
 
   return (
