@@ -15,6 +15,8 @@ import {
   Settings,
   User,
   Users,
+  BarChart2,
+  DollarSign,
 } from "lucide-react";
 
 import {
@@ -43,6 +45,7 @@ import {
   SidebarInset,
 } from "@/components/ui/sidebar";
 import type { NavLink, Role } from "@/lib/types";
+import { Button } from "./ui/button";
 
 const studentLinks: NavLink[] = [
   { href: "/student", label: "Dashboard", icon: LayoutDashboard },
