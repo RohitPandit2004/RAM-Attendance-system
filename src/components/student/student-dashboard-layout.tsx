@@ -63,11 +63,6 @@ function StudentProfile() {
             <AvatarImage src={`https://i.pravatar.cc/40?u=student`} alt="student" />
             <AvatarFallback>N</AvatarFallback>
         </Avatar>
-        <Link href="/">
-            <Button variant="ghost" size="icon" className="text-sidebar-foreground/80 hover:text-sidebar-foreground">
-                <LogOut className="h-5 w-5" />
-            </Button>
-        </Link>
       </div>
     </div>
   );
@@ -84,11 +79,17 @@ export function StudentDashboardLayout({
         <StudentProfile />
       </aside>
       <div className="flex flex-1 flex-col">
-        <header className="flex h-14 items-center justify-end border-b bg-background px-4 lg:px-6">
+        <header className="flex h-14 items-center justify-end border-b bg-background px-4 lg:px-6 gap-4">
           <Button variant="ghost" size="sm" className="text-sm">
             <HelpCircle className="mr-2 h-4 w-4" />
             Instructions
           </Button>
+          <Link href="/">
+            <Button variant="outline" size="sm">
+                <LogOut className="mr-2 h-4 w-4" />
+                Logout
+            </Button>
+        </Link>
         </header>
         <main className="flex-1 bg-muted/40">{children}</main>
       </div>
