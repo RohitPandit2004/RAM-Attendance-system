@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -19,6 +20,14 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { CalendarIcon } from "lucide-react";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 function StudentAttendance() {
   const [selectedClass, setSelectedClass] = useState("5");
@@ -105,17 +114,70 @@ function TeacherAttendance() {
   }
 
 function EventUploading() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Event Uploading</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p>Event uploading form will be shown here.</p>
-      </CardContent>
-    </Card>
-  );
-}
+    const [date, setDate] = useState<Date>();
+
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Upload a New Event</CardTitle>
+            <CardDescription>
+              Fill in the details to add a new event to the calendar.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="event-title">Event Title</Label>
+              <Input id="event-title" placeholder="e.g., Annual Sports Day" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="event-date">Event Date</Label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant={"outline"}
+                    className={cn(
+                      "w-full justify-start text-left font-normal",
+                      !date && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {date ? format(date, "PPP") : <span>Pick a date</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0">
+                  <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
+                    initialFocus
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="event-description">Description</Label>
+              <Textarea
+                id="event-description"
+                placeholder="Details about the event..."
+              />
+            </div>
+            <Button>Add Event</Button>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>Upcoming Events</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center justify-center h-full text-muted-foreground">
+              <p>No events scheduled.</p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
 function NewStudent() {
   return (
