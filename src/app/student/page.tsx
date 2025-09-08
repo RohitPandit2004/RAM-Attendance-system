@@ -13,16 +13,23 @@ import { eventsData } from "@/lib/placeholder-data";
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
 import { format } from "date-fns";
+import { useState } from "react";
 
 function EventsList() {
+  const [events, setEvents] = useState(eventsData);
+
+  const handleDelete = (id: number) => {
+    setEvents(events.filter(event => event.id !== id));
+  };
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>Upcoming Events</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {eventsData.map((event, index) => (
-          <div key={index} className="flex items-start gap-4 p-4 rounded-lg hover:bg-muted/50 border-b">
+        {events.map((event) => (
+          <div key={event.id} className="flex items-start gap-4 p-4 rounded-lg hover:bg-muted/50 border-b">
             <div className="text-center w-12 flex-shrink-0">
               <p className="text-sm font-medium text-muted-foreground">{format(new Date(event.date), "MMM")}</p>
               <p className="text-2xl font-bold">{format(new Date(event.date), "dd")}</p>
@@ -31,7 +38,7 @@ function EventsList() {
               <p className="font-semibold">{event.title}</p>
               <p className="text-sm text-muted-foreground">{event.description}</p>
             </div>
-            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive">
+            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => handleDelete(event.id)}>
               <Trash2 className="h-4 w-4" />
             </Button>
           </div>
