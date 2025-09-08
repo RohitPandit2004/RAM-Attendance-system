@@ -1,0 +1,82 @@
+export const attendanceData = [
+    { month: "Jan", present: 90, total: 100 },
+    { month: "Feb", present: 92, total: 100 },
+    { month: "Mar", present: 85, total: 100 },
+    { month: "Apr", present: 95, total: 100 },
+    { month: "May", present: 88, total: 100 },
+    { month: "Jun", present: 98, total: 100 },
+  ];
+  
+  export const eventsData = [
+    {
+      date: "2024-08-15",
+      title: "Science Fair",
+      description: "Annual school-wide science fair. Submissions due by Aug 10.",
+    },
+    {
+      date: "2024-09-01",
+      title: "Parent-Teacher Meeting",
+      description: "Discuss student progress for the first quarter.",
+    },
+    {
+      date: "2024-09-20",
+      title: "Sports Day",
+      description: "Track and field events for all grades.",
+    },
+  ];
+  
+  export const homeworkData = [
+    {
+      subject: "Mathematics",
+      assignment: "Chapter 5 exercises",
+      dueDate: "2024-08-12",
+      submitted: true,
+    },
+    {
+      subject: "History",
+      assignment: "Essay on the Roman Empire",
+      dueDate: "2024-08-15",
+      submitted: false,
+    },
+    {
+      subject: "Physics",
+      assignment: "Lab Report on Motion",
+      dueDate: "2024-08-18",
+      submitted: false,
+    },
+  ];
+  
+  export const overallPerformanceData = [
+    { name: "Q1", attendance: 85, grades: 78 },
+    { name: "Q2", attendance: 90, grades: 82 },
+    { name: "Q3", attendance: 88, grades: 85 },
+    { name: "Q4", attendance: 92, grades: 88 },
+  ];
+  
+  export const userRegistrations = [
+      { role: 'Students', 'new': 120, total: 1500 },
+      { role: 'Teachers', 'new': 5, total: 80 },
+      { role: 'Admins', 'new': 1, total: 5 },
+  ];
+
+  export const schoolData = [
+    {
+      name: "Northwood High",
+      attendanceRate: 92,
+      graduationRate: 88,
+      teacherStudentRatio: "1:22",
+    },
+    {
+      name: "Riverdale Secondary",
+      attendanceRate: 89,
+      graduationRate: 85,
+      teacherStudentRatio: "1:25",
+    },
+    {
+      name: "Mountain View Academy",
+      attendanceRate: 95,
+      graduationRate: 94,
+      teacherStudentRatio: "1:18",
+    },
+  ];
+  
