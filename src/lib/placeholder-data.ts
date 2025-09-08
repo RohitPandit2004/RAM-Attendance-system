@@ -9,6 +9,21 @@ export const attendanceData = [
   
   export const eventsData = [
     {
+      date: "2024-11-05",
+      title: "Cultural Fest \"AURA 2024\"",
+      description: "A celebration of art, music, and dance.",
+    },
+    {
+      date: "2024-12-22",
+      title: "Winter Break",
+      description: "School closed for winter vacation.",
+    },
+    {
+      date: "2025-01-18",
+      title: "Charity Bake Sale",
+      description: "Fundraiser for local charity.",
+    },
+     {
       date: "2024-08-15",
       title: "Science Fair",
       description: "Annual school-wide science fair. Submissions due by Aug 10.",
