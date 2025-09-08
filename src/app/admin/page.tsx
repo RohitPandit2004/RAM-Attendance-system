@@ -61,19 +61,48 @@ function StudentAttendance() {
   );
 }
 
-// Placeholder components for other tabs
 function TeacherAttendance() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Teacher Attendance</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p>Teacher attendance tracking will be shown here.</p>
-      </CardContent>
-    </Card>
-  );
-}
+    const [selectedTeacher, setSelectedTeacher] = useState("Mr. Smith");
+    const [attendancePercentage, setAttendancePercentage] = useState(0);
+  
+    const teachers = ["Mr. Smith", "Ms. Jones", "Mr. Williams", "Mrs. Brown", "Dr. Davis"];
+  
+    useEffect(() => {
+      setAttendancePercentage(Math.floor(Math.random() * 11) + 90); // Teachers have higher attendance
+    }, [selectedTeacher]);
+  
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Teacher-wise Attendance</CardTitle>
+          <CardDescription>
+            Select a teacher to view their attendance percentage.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <Select value={selectedTeacher} onValueChange={setSelectedTeacher}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Select Teacher" />
+            </SelectTrigger>
+            <SelectContent>
+              {teachers.map((teacher) => (
+                <SelectItem key={teacher} value={teacher}>
+                  {teacher}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <div>
+            <Label>Attendance for {selectedTeacher}</Label>
+            <div className="flex items-center gap-4">
+              <Progress value={attendancePercentage} className="w-[60%]" />
+              <span className="font-bold text-lg text-primary">{attendancePercentage}%</span>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
 
 function EventUploading() {
   return (
