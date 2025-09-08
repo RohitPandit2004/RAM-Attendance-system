@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -13,10 +14,36 @@ import { eventsData } from "@/lib/placeholder-data";
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
 import { format } from "date-fns";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function EventsList() {
   const [events, setEvents] = useState(eventsData);
+  const storageKey = "student-events";
+
+  useEffect(() => {
+    try {
+      const storedEvents = localStorage.getItem(storageKey);
+      if (storedEvents) {
+        setEvents(JSON.parse(storedEvents));
+      } else {
+        // Initialize with default data if nothing is in localStorage
+        localStorage.setItem(storageKey, JSON.stringify(eventsData));
+      }
+    } catch (error) {
+      console.error("Failed to parse events from localStorage", error);
+      // If parsing fails, reset to default
+      setEvents(eventsData);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(events));
+    } catch (error) {
+      console.error("Failed to save events to localStorage", error);
+    }
+  }, [events]);
+
 
   const handleDelete = (id: number) => {
     setEvents(events.filter(event => event.id !== id));
@@ -28,21 +55,25 @@ function EventsList() {
         <CardTitle>Upcoming Events</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {events.map((event) => (
-          <div key={event.id} className="flex items-start gap-4 p-4 rounded-lg hover:bg-muted/50 border-b">
-            <div className="text-center w-12 flex-shrink-0">
-              <p className="text-sm font-medium text-muted-foreground">{format(new Date(event.date), "MMM")}</p>
-              <p className="text-2xl font-bold">{format(new Date(event.date), "dd")}</p>
-            </div>
-            <div className="flex-1">
-              <p className="font-semibold">{event.title}</p>
-              <p className="text-sm text-muted-foreground">{event.description}</p>
-            </div>
-            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => handleDelete(event.id)}>
-              <Trash2 className="h-4 w-4" />
-            </Button>
-          </div>
-        ))}
+        {events.length === 0 ? (
+            <p className="text-sm text-muted-foreground text-center py-4">No upcoming events.</p>
+        ) : (
+            events.map((event) => (
+              <div key={event.id} className="flex items-start gap-4 p-4 rounded-lg hover:bg-muted/50 border-b">
+                <div className="text-center w-12 flex-shrink-0">
+                  <p className="text-sm font-medium text-muted-foreground">{format(new Date(event.date), "MMM")}</p>
+                  <p className="text-2xl font-bold">{format(new Date(event.date), "dd")}</p>
+                </div>
+                <div className="flex-1">
+                  <p className="font-semibold">{event.title}</p>
+                  <p className="text-sm text-muted-foreground">{event.description}</p>
+                </div>
+                <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => handleDelete(event.id)}>
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            ))
+        )}
       </CardContent>
     </Card>
   );
