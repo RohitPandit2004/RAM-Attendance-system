@@ -58,7 +58,8 @@ export function LoginForm() {
       <CardHeader>
         <CardTitle className="font-headline">Login</CardTitle>
         <CardDescription>
-          Use `role@ram.com` and `password` to log in.
+          Use the format `role@ram.com` and `password` to log in. For example, to
+          log in as a student, use `student@ram.com`.
         </CardDescription>
       </CardHeader>
       <CardContent>
