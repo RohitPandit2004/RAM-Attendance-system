@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { BookOpen, Sparkles, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { useState, useEffect } from "react";
+import { TodoList } from "@/components/dashboard/todo-list";
 
 function EventsList() {
   const [events, setEvents] = useState<typeof eventsData>([]);
@@ -39,16 +40,12 @@ function EventsList() {
   }, []);
 
   useEffect(() => {
-    // Avoid writing the initial empty array to localStorage
-    if (events.length > 0) {
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(events));
-      } catch (error) {
-        console.error("Failed to save events to localStorage", error);
-      }
-    } else if (localStorage.getItem(storageKey)) {
-        // Clear localStorage if all events are deleted
-        localStorage.removeItem(storageKey);
+    if (events.length > 0 || localStorage.getItem(storageKey)) {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(events));
+        } catch (error) {
+            console.error("Failed to save events to localStorage", error);
+        }
     }
   }, [events]);
 
@@ -56,9 +53,6 @@ function EventsList() {
   const handleDelete = (id: number) => {
     const updatedEvents = events.filter(event => event.id !== id);
     setEvents(updatedEvents);
-    if (updatedEvents.length === 0) {
-        localStorage.removeItem(storageKey);
-    }
   };
 
   return (
@@ -206,6 +200,9 @@ export default function StudentDashboard() {
         </TabsContent>
         <TabsContent value="homework">
             <HomeworkList />
+        </TabsContent>
+        <TabsContent value="tasks">
+            <TodoList storageKey="student-tasks" />
         </TabsContent>
       </Tabs>
     </div>
