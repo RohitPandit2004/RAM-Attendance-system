@@ -1,7 +1,7 @@
 
 "use client";
 
-import { FilePlus, ListTodo, Users, Upload } from "lucide-react";
+import { FilePlus, ListTodo, Users, Upload, ClipboardCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -63,20 +63,21 @@ function HomeworkUploader() {
   );
 }
 
-function ClassRoster() {
+function ClassAttendance() {
   const students = [
-    { id: "S001", name: "Alice Johnson", grade: "10A" },
-    { id: "S002", name: "Bob Williams", grade: "10A" },
-    { id: "S003", name: "Charlie Brown", grade: "10A" },
-    { id: "S004", name: "Diana Miller", grade: "10A" },
+    { id: "S001", name: "Alice Johnson", attendance: "95%" },
+    { id: "S002", name: "Bob Williams", attendance: "88%" },
+    { id: "S003", name: "Charlie Brown", attendance: "99%" },
+    { id: "S004", name: "Diana Miller", attendance: "92%" },
+    { id: "S005", name: "Ethan Hunt", attendance: "85%" },
   ];
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Class Roster</CardTitle>
+        <CardTitle>Class Attendance</CardTitle>
         <CardDescription>
-          List of students in your primary class.
+          Attendance records for your primary class.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -85,7 +86,7 @@ function ClassRoster() {
             <TableRow>
               <TableHead>Student ID</TableHead>
               <TableHead>Name</TableHead>
-              <TableHead>Grade</TableHead>
+              <TableHead>Attendance</TableHead>
               <TableHead>Action</TableHead>
             </TableRow>
           </TableHeader>
@@ -94,10 +95,10 @@ function ClassRoster() {
               <TableRow key={student.id}>
                 <TableCell>{student.id}</TableCell>
                 <TableCell>{student.name}</TableCell>
-                <TableCell>{student.grade}</TableCell>
+                <TableCell>{student.attendance}</TableCell>
                 <TableCell>
                   <Button variant="outline" size="sm">
-                    View Profile
+                    View Records
                   </Button>
                 </TableCell>
               </TableRow>
@@ -123,9 +124,9 @@ export default function TeacherDashboard() {
             <ListTodo className="mr-2 h-4 w-4" />
             My Tasks
           </TabsTrigger>
-          <TabsTrigger value="roster">
-            <Users className="mr-2 h-4 w-4" />
-            Class Roster
+          <TabsTrigger value="attendance">
+            <ClipboardCheck className="mr-2 h-4 w-4" />
+            Class Attendance
           </TabsTrigger>
         </TabsList>
         <TabsContent value="homework">
@@ -134,8 +135,8 @@ export default function TeacherDashboard() {
         <TabsContent value="tasks">
           <TodoList storageKey="teacher-todos" />
         </TabsContent>
-        <TabsContent value="roster">
-          <ClassRoster />
+        <TabsContent value="attendance">
+          <ClassAttendance />
         </TabsContent>
       </Tabs>
     </div>
