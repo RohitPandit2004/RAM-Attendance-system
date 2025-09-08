@@ -18,6 +18,7 @@ import {
   BarChart,
   DollarSign,
   BarChart2,
+  HelpCircle,
 } from "lucide-react";
 
 import {
@@ -140,7 +141,16 @@ export function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
-            <Home className="size-6 text-primary" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 256 256"
+              className="size-6 text-primary"
+            >
+              <path
+                fill="currentColor"
+                d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m38.54 116.8-56 32a8 8 0 0 1-8-13.6L144.39 128l-41.85-23.2a8 8 0 1 1 8-13.6l56 32a8 8 0 0 1 0 13.6"
+              />
+            </svg>
             <h2 className="text-lg font-bold font-headline">R . A . M</h2>
           </div>
         </SidebarHeader>
@@ -163,17 +173,16 @@ export function DashboardLayout({
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-14 items-center justify-between border-b bg-background px-4 lg:px-6">
-          <SidebarTrigger />
+        <header className="flex h-14 items-center justify-end border-b bg-background px-4 lg:px-6">
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon">
-                <Bell className="h-5 w-5" />
-                <span className="sr-only">Notifications</span>
+            <Button variant="ghost" size="sm" className="text-sm">
+                <HelpCircle className="h-4 w-4 mr-2" />
+                Instructions
             </Button>
             <UserNav role={role} />
           </div>
         </header>
-        <main className="flex-1 p-4 sm:p-6">{children}</main>
+        <main className="flex-1 bg-muted/40">{children}</main>
       </SidebarInset>
     </SidebarProvider>
   );
