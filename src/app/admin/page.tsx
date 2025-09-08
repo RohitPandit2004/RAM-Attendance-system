@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -25,9 +24,17 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
+
+type Event = {
+  id: number;
+  title: string;
+  date: Date;
+  description: string;
+};
 
 function StudentAttendance() {
   const [selectedClass, setSelectedClass] = useState("5");
@@ -114,8 +121,70 @@ function TeacherAttendance() {
   }
 
 function EventUploading() {
+    const [events, setEvents] = useState<Event[]>([]);
+    const [title, setTitle] = useState('');
     const [date, setDate] = useState<Date>();
+    const [description, setDescription] = useState('');
+    const { toast } = useToast();
+    const storageKey = 'admin-events';
+  
+    useEffect(() => {
+      try {
+        const storedEvents = localStorage.getItem(storageKey);
+        if (storedEvents) {
+          // Dates are stored as strings, so we need to convert them back to Date objects
+          setEvents(JSON.parse(storedEvents).map((e: Event) => ({...e, date: new Date(e.date)})));
+        }
+      } catch (error) {
+        console.error("Failed to parse events from localStorage", error);
+      }
+    }, []);
+  
+    const saveEvents = (updatedEvents: Event[]) => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(updatedEvents));
+      } catch (error) {
+        console.error("Failed to save events to localStorage", error);
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: "Could not save event.",
+        });
+      }
+    };
+  
+    const handleAddEvent = () => {
+      if (!title || !date || !description) {
+        toast({
+          variant: "destructive",
+          title: "Missing fields",
+          description: "Please fill out all fields to add an event.",
+        });
+        return;
+      }
+      const newEvent: Event = { id: Date.now(), title, date, description };
+      const updatedEvents = [...events, newEvent];
+      setEvents(updatedEvents);
+      saveEvents(updatedEvents);
+      setTitle('');
+      setDate(undefined);
+      setDescription('');
+      toast({
+        title: "Event Added",
+        description: "The new event has been added to the calendar.",
+      });
+    };
 
+    const handleDeleteEvent = (id: number) => {
+        const updatedEvents = events.filter(event => event.id !== id);
+        setEvents(updatedEvents);
+        saveEvents(updatedEvents);
+        toast({
+            title: "Event Deleted",
+            description: "The event has been removed.",
+        });
+    };
+  
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card>
@@ -128,7 +197,7 @@ function EventUploading() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="event-title">Event Title</Label>
-              <Input id="event-title" placeholder="e.g., Annual Sports Day" />
+              <Input id="event-title" placeholder="e.g., Annual Sports Day" value={title} onChange={e => setTitle(e.target.value)} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="event-date">Event Date</Label>
@@ -160,19 +229,39 @@ function EventUploading() {
               <Textarea
                 id="event-description"
                 placeholder="Details about the event..."
+                value={description}
+                onChange={e => setDescription(e.target.value)}
               />
             </div>
-            <Button>Add Event</Button>
+            <Button onClick={handleAddEvent}>Add Event</Button>
           </CardContent>
         </Card>
         <Card>
           <CardHeader>
             <CardTitle>Upcoming Events</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-center h-full text-muted-foreground">
-              <p>No events scheduled.</p>
-            </div>
+          <CardContent className="space-y-4">
+            {events.length === 0 ? (
+              <div className="flex items-center justify-center h-full text-muted-foreground">
+                <p>No events scheduled.</p>
+              </div>
+            ) : (
+                events.map((event) => (
+                    <div key={event.id} className="flex items-start gap-4 p-4 rounded-lg hover:bg-muted/50 border-b">
+                      <div className="text-center w-12 flex-shrink-0">
+                        <p className="text-sm font-medium text-muted-foreground">{format(event.date, "MMM")}</p>
+                        <p className="text-2xl font-bold">{format(event.date, "dd")}</p>
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-semibold">{event.title}</p>
+                        <p className="text-sm text-muted-foreground">{event.description}</p>
+                      </div>
+                      <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => handleDeleteEvent(event.id)}>
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  ))
+            )}
           </CardContent>
         </Card>
       </div>
@@ -254,3 +343,5 @@ export default function AdminDashboard() {
     </div>
   );
 }
+
+    
