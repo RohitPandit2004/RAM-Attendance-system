@@ -1,8 +1,8 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useEffect, useState, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import Image from "next/image";
 import { RefreshCw, LogIn, Loader2 } from "lucide-react";
 import { handleLogin, getCaptchaImage } from "@/lib/actions";
@@ -42,7 +42,7 @@ function SubmitButton() {
 }
 
 export function LoginForm() {
-  const [state, formAction] = useFormState(handleLogin, initialState);
+  const [state, formAction] = useActionState(handleLogin, initialState);
   const { toast } = useToast();
   const [captchaImage, setCaptchaImage] = useState<string | null>(null);
   const [captchaText, setCaptchaText] = useState<string | null>(null);
