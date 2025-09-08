@@ -50,9 +50,6 @@ export function LoginForm() {
     <Card>
       <CardHeader>
         <CardTitle className="font-headline">Login</CardTitle>
-        <CardDescription>
-          Enter your username and password to log in. (e.g. stud001 / 1234)
-        </CardDescription>
       </CardHeader>
       <CardContent>
         <form action={formAction} className="space-y-4">
