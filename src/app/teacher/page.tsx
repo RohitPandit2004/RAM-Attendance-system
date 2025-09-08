@@ -1,6 +1,7 @@
+
 "use client";
 
-import { FilePlus, ListTodo, Users } from "lucide-react";
+import { FilePlus, ListTodo, Users, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -46,10 +47,17 @@ function HomeworkUploader() {
           />
         </div>
         <div>
+          <Label htmlFor="hw-file">Attachment</Label>
+          <Input id="hw-file" type="file" />
+        </div>
+        <div>
           <Label htmlFor="hw-due-date">Due Date</Label>
           <Input id="hw-due-date" type="date" />
         </div>
-        <Button>Upload Homework</Button>
+        <Button>
+          <Upload className="mr-2 h-4 w-4" />
+          Upload Homework
+        </Button>
       </CardContent>
     </Card>
   );
