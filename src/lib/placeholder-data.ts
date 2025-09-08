@@ -48,22 +48,24 @@ export const attendanceData = [
   
   export const homeworkData = [
     {
+      title: "Algebraic Equations",
       subject: "Mathematics",
-      assignment: "Chapter 5 exercises",
-      dueDate: "2024-08-12",
-      submitted: true,
+      description: "Solve the attached sheet of 20 algebraic problems.",
     },
     {
+      title: "The Roman Empire",
       subject: "History",
-      assignment: "Essay on the Roman Empire",
-      dueDate: "2024-08-15",
-      submitted: false,
+      description: "Write a 500-word essay on the rise and fall of the Roman Empire.",
     },
     {
-      subject: "Physics",
-      assignment: "Lab Report on Motion",
-      dueDate: "2024-08-18",
-      submitted: false,
+      title: "Photosynthesis Project",
+      subject: "Science",
+      description: "Create a presentation explaining the process of photosynthesis.",
+    },
+    {
+      title: "Poetry Analysis",
+      subject: "Literature",
+      description: "Analyze the use of metaphors in Robert Frost's \"The Road Not Taken\".",
     },
   ];
   

@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import {
@@ -7,12 +8,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from "@/components/ui/card";
 import { RadialChart } from "@/components/ui/radial-chart";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { eventsData } from "@/lib/placeholder-data";
+import { eventsData, homeworkData } from "@/lib/placeholder-data";
 import { Button } from "@/components/ui/button";
-import { Trash2 } from "lucide-react";
+import { BookOpen, Sparkles, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { useState, useEffect } from "react";
 
@@ -88,6 +90,42 @@ function EventsList() {
     </Card>
   );
 }
+
+function HomeworkList() {
+    return (
+      <div>
+        <h2 className="text-3xl font-bold tracking-tight">Homework Assignments</h2>
+        <p className="text-muted-foreground mb-4">
+          Here are your current assignments.
+        </p>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {homeworkData.map((hw, index) => (
+            <Card key={index} className="flex flex-col">
+              <CardHeader>
+                <CardTitle>{hw.title}</CardTitle>
+                <CardDescription>{hw.subject}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-1">
+                <p className="text-sm text-muted-foreground">
+                  {hw.description}
+                </p>
+              </CardContent>
+              <CardFooter className="flex flex-col items-stretch gap-2">
+                <Button variant="secondary">
+                    <BookOpen className="mr-2 h-4 w-4" />
+                    View Homework
+                </Button>
+                <Button variant="outline">
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    Get AI Help
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
 
 export default function StudentDashboard() {
@@ -165,6 +203,9 @@ export default function StudentDashboard() {
         </TabsContent>
         <TabsContent value="events">
           <EventsList />
+        </TabsContent>
+        <TabsContent value="homework">
+            <HomeworkList />
         </TabsContent>
       </Tabs>
     </div>
