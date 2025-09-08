@@ -49,7 +49,7 @@ export function LoginForm() {
   return (
     <Card className="bg-card/20 backdrop-blur-sm border-white/20">
       <CardHeader className="text-center">
-        <CardTitle className="font-headline">Login</CardTitle>
+        <CardTitle className="font-headline text-3xl">Login</CardTitle>
       </CardHeader>
       <CardContent>
         <form action={formAction} className="space-y-4">
