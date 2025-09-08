@@ -45,13 +45,15 @@ export function LoginForm() {
   const [state, formAction] = useFormState(handleLogin, initialState);
   const { toast } = useToast();
   const [captchaImage, setCaptchaImage] = useState<string | null>(null);
+  const [captchaText, setCaptchaText] = useState<string | null>(null);
   const [isCaptchaLoading, setIsCaptchaLoading] = useState(true);
 
   const fetchCaptcha = async () => {
     setIsCaptchaLoading(true);
-    const { success, image } = await getCaptchaImage();
-    if (success && image) {
+    const { success, image, text } = await getCaptchaImage();
+    if (success && image && text) {
       setCaptchaImage(image);
+      setCaptchaText(text);
     } else {
       toast({
         variant: "destructive",
@@ -74,6 +76,8 @@ export function LoginForm() {
         title: "Login Failed",
         description: state.message,
       });
+      // Refresh captcha on failed login
+      fetchCaptcha();
     }
   }, [state, toast]);
 
@@ -153,6 +157,9 @@ export function LoginForm() {
               className="font-code"
               required
             />
+            {captchaText && (
+              <input type="hidden" name="captchaText" value={captchaText} />
+            )}
           </div>
 
           <SubmitButton />

@@ -12,12 +12,14 @@ import {z} from 'genkit';
 
 const CaptchaInputSchema = z.object({
   userInput: z.string().describe('The user-provided solution to the CAPTCHA.'),
+  captchaText: z.string().optional().describe('The CAPTCHA text to validate against. If not provided, a new CAPTCHA will be generated.'),
 });
 
 export type GenerateAndValidateCaptchaInput = z.infer<typeof CaptchaInputSchema>;
 
 const CaptchaOutputSchema = z.object({
   captchaImage: z.string().describe('A data URI containing the CAPTCHA image.'),
+  captchaText: z.string().describe('The generated CAPTCHA text.'),
   isValid: z.boolean().describe('Whether the user input is a valid solution to the CAPTCHA.'),
 });
 
@@ -31,11 +33,13 @@ const generateCaptchaPrompt = ai.definePrompt({
   name: 'generateCaptchaPrompt',
   prompt: `Generate a simple arithmetic expression suitable for use as a CAPTCHA.  Do not solve the expression.
 
-  The expression should be easy for humans to solve but difficult for bots to guess.
+  The expression should be easy for humans to solve but difficult for bots to guess. It should only contain numbers and the operators +, -, *, /. It should not contain any words.
 
   Examples:
-  - what is six plus four?
-  - what is 9 - 2?
+  - 6 + 4
+  - 9 - 2
+  - 8 * 3
+  - 10 / 5
 
   Respond ONLY with the arithmetic expression itself.  No other words or explanation.`, // Keep it direct
 });
@@ -49,23 +53,24 @@ const validateCaptchaTool = ai.defineTool({
   }),
   outputSchema: z.boolean(),
 }, async (input) => {
-  try {
-    // Use eval() with EXTREME CAUTION.  Only use if you can guarantee the
-    // 'captcha' string is a SIMPLE arithmetic expression, and nothing else.
-    // NEVER pass unsanitized user input to eval().
-    // Also, eval() is generally slow.  For production, you'd want a safer,
-    // faster arithmetic expression parser and evaluator.
-    const expectedAnswer = eval(input.captcha);
-    const userAnswer = parseFloat(input.userAnswer);
+    try {
+        const sanitizedCaptcha = input.captcha.replace(/[^-()\d/*+.]/g, '');
 
-    // Use a tolerance to account for floating point precision issues.
-    const tolerance = 0.001;
-    return Math.abs(expectedAnswer - userAnswer) < tolerance;
-  } catch (e) {
-    // If there's an error during evaluation, assume the CAPTCHA is invalid.
-    console.error('Error evaluating CAPTCHA:', e);
-    return false;
-  }
+        // Use a Function constructor for safer evaluation than eval()
+        const calculate = new Function(`return ${sanitizedCaptcha}`);
+        const expectedAnswer = calculate();
+        const userAnswer = parseFloat(input.userAnswer);
+
+        if (isNaN(userAnswer)) {
+            return false;
+        }
+
+        const tolerance = 0.001;
+        return Math.abs(expectedAnswer - userAnswer) < tolerance;
+    } catch (e) {
+        console.error('Error evaluating CAPTCHA:', e);
+        return false;
+    }
 });
 
 const captchaValidationPrompt = ai.definePrompt({
@@ -81,37 +86,45 @@ const captchaValidationPrompt = ai.definePrompt({
   tools: [validateCaptchaTool],
 });
 
-const generateCaptchaImagePrompt = ai.definePrompt({
-  name: 'generateCaptchaImagePrompt',
-  prompt: `Generate an image of the following text, suitable for use as a CAPTCHA:
-  {{captchaText}}`, // Input comes from generateCaptchaPrompt
-});
 
 const generateAndValidateCaptchaFlow = ai.defineFlow({
   name: 'generateAndValidateCaptchaFlow',
   inputSchema: CaptchaInputSchema,
   outputSchema: CaptchaOutputSchema,
 }, async (input) => {
-  // 1. Generate the CAPTCHA text.
-  const { output: captchaText } = await generateCaptchaPrompt({});
+  // 1. Generate the CAPTCHA text, or use the one provided.
+  const captchaToUse = input.captchaText ? input.captchaText : (await generateCaptchaPrompt({})).output;
+
+  if (!captchaToUse) {
+    throw new Error('Failed to generate CAPTCHA text.');
+  }
 
   // 2. Generate the CAPTCHA image.
   const { media } = await ai.generate({
     model: 'googleai/gemini-2.5-flash-image-preview',
-    prompt: `Generate an image of the following text: ${captchaText}`,
+    prompt: `Generate an image of the following text, making it visually distorted and hard for a bot to read, but still legible for a human: ${captchaToUse}`,
     config: {
       responseModalities: ['IMAGE'],
     },
   });
 
-  // 3. Validate the user's input.
-  const { output: isValid } = await captchaValidationPrompt({
-    captcha: captchaText!,
-    userAnswer: input.userInput,
-  });
+  if (!media?.url) {
+      throw new Error('Failed to generate CAPTCHA image.');
+  }
+
+  // 3. Validate the user's input if it was provided.
+  let isValid = false;
+  if (input.userInput && input.userInput.trim() !== "") {
+    const validationResult = await captchaValidationPrompt({
+      captcha: captchaToUse,
+      userAnswer: input.userInput,
+    });
+    isValid = !!validationResult.output;
+  }
 
   return {
-    captchaImage: media!.url,
-    isValid: !!isValid,
+    captchaImage: media.url,
+    captchaText: captchaToUse,
+    isValid: isValid,
   };
 });
