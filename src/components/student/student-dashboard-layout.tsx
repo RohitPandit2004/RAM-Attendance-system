@@ -58,12 +58,7 @@ function StudentProfile() {
           ))}
         </div>
       </div>
-      <div className="p-4 border-t border-sidebar-border flex items-center justify-between">
-        <Avatar>
-            <AvatarImage src={`https://i.pravatar.cc/40?u=student`} alt="student" />
-            <AvatarFallback>N</AvatarFallback>
-        </Avatar>
-      </div>
+      <div className="p-4 border-t border-sidebar-border flex items-center justify-between" />
     </div>
   );
 }
