@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useEffect, type FormEvent } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 type Todo = {
   id: number;
@@ -17,6 +18,7 @@ type Todo = {
 export function TodoList({ storageKey }: { storageKey: string }) {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [newTodo, setNewTodo] = useState("");
+  const { toast } = useToast();
 
   useEffect(() => {
     try {
@@ -29,13 +31,22 @@ export function TodoList({ storageKey }: { storageKey: string }) {
     }
   }, [storageKey]);
 
-  useEffect(() => {
+  const saveTodos = () => {
     try {
         localStorage.setItem(storageKey, JSON.stringify(todos));
+        toast({
+            title: "Tasks saved!",
+            description: "Your to-do list has been saved successfully.",
+        });
     } catch (error) {
         console.error("Failed to save todos to localStorage", error)
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not save your tasks.",
+        });
     }
-  }, [todos, storageKey]);
+  };
 
   const addTodo = (e: FormEvent) => {
     e.preventDefault();
@@ -112,6 +123,12 @@ export function TodoList({ storageKey }: { storageKey: string }) {
           )}
         </div>
       </CardContent>
+      <CardFooter className="justify-end">
+        <Button onClick={saveTodos}>
+            <Save className="mr-2 h-4 w-4" />
+            Save Tasks
+        </Button>
+      </CardFooter>
     </Card>
   );
 }
