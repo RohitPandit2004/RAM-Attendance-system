@@ -48,7 +48,7 @@ export function LoginForm() {
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="text-center">
         <CardTitle className="font-headline">Login</CardTitle>
       </CardHeader>
       <CardContent>
