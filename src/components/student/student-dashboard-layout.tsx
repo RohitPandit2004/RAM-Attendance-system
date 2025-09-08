@@ -74,17 +74,23 @@ export function StudentDashboardLayout({
         <StudentProfile />
       </aside>
       <div className="flex flex-1 flex-col">
-        <header className="flex h-14 items-center justify-end border-b bg-background px-4 lg:px-6 gap-4">
-          <Button variant="ghost" size="sm" className="text-sm">
-            <HelpCircle className="mr-2 h-4 w-4" />
-            Instructions
-          </Button>
-          <Link href="/">
-            <Button variant="outline" size="sm">
-                <LogOut className="mr-2 h-4 w-4" />
-                Logout
+        <header className="flex h-14 items-center justify-between border-b bg-background px-4 lg:px-6 gap-4">
+          <div className="flex items-center gap-2">
+             <Image src="https://i.postimg.cc/PqYtvH6M/upscalemedia-transformed.png" alt="RAM Logo" width={32} height={32} />
+            <h2 className="text-lg font-bold font-headline">R . A . M</h2>
+          </div>
+          <div className="flex items-center gap-4">
+            <Button variant="ghost" size="sm" className="text-sm">
+              <HelpCircle className="mr-2 h-4 w-4" />
+              Instructions
             </Button>
-        </Link>
+            <Link href="/">
+              <Button variant="outline" size="sm">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  Logout
+              </Button>
+          </Link>
+          </div>
         </header>
         <main className="flex-1 bg-muted/40">{children}</main>
       </div>

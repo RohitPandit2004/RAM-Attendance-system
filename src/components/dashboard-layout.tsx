@@ -48,6 +48,7 @@ import {
 } from "@/components/ui/sidebar";
 import type { NavLink, Role } from "@/lib/types";
 import { Button } from "./ui/button";
+import Image from "next/image";
 
 const studentLinks: NavLink[] = [
   { href: "/student", label: "Dashboard", icon: LayoutDashboard },
@@ -141,16 +142,7 @@ export function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 256 256"
-              className="size-6 text-primary"
-            >
-              <path
-                fill="currentColor"
-                d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m38.54 116.8-56 32a8 8 0 0 1-8-13.6L144.39 128l-41.85-23.2a8 8 0 1 1 8-13.6l56 32a8 8 0 0 1 0 13.6"
-              />
-            </svg>
+            <Image src="https://i.postimg.cc/PqYtvH6M/upscalemedia-transformed.png" alt="RAM Logo" width={32} height={32} />
             <h2 className="text-lg font-bold font-headline">R . A . M</h2>
           </div>
         </SidebarHeader>
