@@ -48,7 +48,13 @@ export function LoginForm() {
 
   return (
     <Card className="bg-card/20 backdrop-blur-sm border-white/20">
-      <CardContent className="pt-6">
+      <CardHeader>
+        <CardTitle className="text-center text-3xl font-bold text-white">Login</CardTitle>
+        <CardDescription className="text-center text-white/80">
+            Enter your credentials to access your dashboard.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
         <form action={formAction} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="username" className="font-bold text-white">Username</Label>
