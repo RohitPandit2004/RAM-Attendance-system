@@ -7,9 +7,6 @@ export default function LoginPage() {
         <h1 className="mb-8 text-center text-4xl font-bold font-headline text-primary">
           RAM
         </h1>
-        <p className="mb-8 text-center text-muted-foreground">
-          Real-time Attendance Monitoring
-        </p>
         <LoginForm />
       </div>
     </div>
