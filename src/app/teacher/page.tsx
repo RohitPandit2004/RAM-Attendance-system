@@ -1,7 +1,7 @@
 
 "use client";
 
-import { FilePlus, ListTodo, Users, Upload, ClipboardCheck } from "lucide-react";
+import { FilePlus, ListTodo, Users, Upload, ClipboardCheck, Calendar, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -23,6 +23,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useState, useEffect } from "react";
+import { eventsData } from "@/lib/placeholder-data";
+import { format } from "date-fns";
 
 function HomeworkUploader() {
   return (
@@ -105,6 +108,75 @@ function ClassAttendance() {
     );
   }
 
+function EventsList() {
+  const [events, setEvents] = useState<typeof eventsData>([]);
+  const storageKey = "teacher-events";
+
+  useEffect(() => {
+    try {
+      const storedEventsRaw = localStorage.getItem(storageKey);
+      const storedEvents = storedEventsRaw ? JSON.parse(storedEventsRaw) : null;
+
+      if (storedEvents) {
+         // Filter default events to exclude any that have been deleted and stored.
+         const deletedEventIds = new Set(storedEvents.map((e: { id: number; deleted?: boolean }) => e.deleted ? e.id : null).filter(Boolean));
+         const mergedEvents = eventsData.filter(event => !deletedEventIds.has(event.id));
+         setEvents(mergedEvents);
+      } else {
+        // Initialize with default data if nothing is in localStorage
+        setEvents(eventsData);
+      }
+    } catch (error) {
+      console.error("Failed to parse events from localStorage", error);
+      // If parsing fails, reset to default
+      setEvents(eventsData);
+    }
+  }, []);
+
+  const handleDelete = (id: number) => {
+    const updatedEvents = events.filter(event => event.id !== id);
+    setEvents(updatedEvents);
+
+    try {
+        const storedEventsRaw = localStorage.getItem(storageKey);
+        const storedEvents = storedEventsRaw ? JSON.parse(storedEventsRaw) : [];
+        const updatedStoredEvents = [...storedEvents.filter((e: {id: number}) => e.id !== id), {id, deleted: true}];
+        localStorage.setItem(storageKey, JSON.stringify(updatedStoredEvents));
+    } catch (error) {
+        console.error("Failed to save deleted event to localStorage", error);
+    }
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Upcoming Events</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {events.length === 0 ? (
+            <p className="text-sm text-muted-foreground text-center py-4">No upcoming events.</p>
+        ) : (
+            events.map((event) => (
+              <div key={event.id} className="flex items-start gap-4 p-4 rounded-lg hover:bg-muted/50 border-b">
+                <div className="text-center w-12 flex-shrink-0">
+                  <p className="text-sm font-medium text-muted-foreground">{format(new Date(event.date), "MMM")}</p>
+                  <p className="text-2xl font-bold">{format(new Date(event.date), "dd")}</p>
+                </div>
+                <div className="flex-1">
+                  <p className="font-semibold">{event.title}</p>
+                  <p className="text-sm text-muted-foreground">{event.description}</p>
+                </div>
+                <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => handleDelete(event.id)}>
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            ))
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function TeacherDashboard() {
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
@@ -123,6 +195,10 @@ export default function TeacherDashboard() {
             <ClipboardCheck className="mr-2 h-4 w-4" />
             Class Attendance
           </TabsTrigger>
+          <TabsTrigger value="events">
+            <Calendar className="mr-2 h-4 w-4" />
+            Events
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="homework">
           <HomeworkUploader />
@@ -132,6 +208,9 @@ export default function TeacherDashboard() {
         </TabsContent>
         <TabsContent value="attendance">
           <ClassAttendance />
+        </TabsContent>
+        <TabsContent value="events">
+          <EventsList />
         </TabsContent>
       </Tabs>
     </div>
