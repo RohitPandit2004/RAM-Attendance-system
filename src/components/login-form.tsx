@@ -47,7 +47,7 @@ export function LoginForm() {
   }, [state, toast]);
 
   return (
-    <Card>
+    <Card className="bg-card/20 backdrop-blur-sm border-white/20">
       <CardHeader className="text-center">
         <CardTitle className="font-headline">Login</CardTitle>
       </CardHeader>
