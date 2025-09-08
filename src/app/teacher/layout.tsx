@@ -1,9 +1,9 @@
-import { DashboardLayout } from "@/components/dashboard-layout";
+import { TeacherDashboardLayout } from "@/components/teacher/teacher-dashboard-layout";
 
 export default function TeacherLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <DashboardLayout role="teacher">{children}</DashboardLayout>;
+  return <TeacherDashboardLayout>{children}</TeacherDashboardLayout>;
 }

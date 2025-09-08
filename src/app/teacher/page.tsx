@@ -1,51 +1,135 @@
-import { FilePlus } from "lucide-react";
+"use client";
+
+import { FilePlus, ListTodo, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  CardDescription
+  CardDescription,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { TodoList } from "@/components/dashboard/todo-list";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+function HomeworkUploader() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="font-headline flex items-center gap-2">
+          <FilePlus />
+          Upload Homework
+        </CardTitle>
+        <CardDescription>Assign new homework to a class.</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div>
+          <Label htmlFor="hw-subject">Subject</Label>
+          <Input id="hw-subject" placeholder="e.g., Mathematics" />
+        </div>
+        <div>
+          <Label htmlFor="hw-assignment">Assignment</Label>
+          <Textarea
+            id="hw-assignment"
+            placeholder="e.g., Chapter 5 exercises"
+          />
+        </div>
+        <div>
+          <Label htmlFor="hw-due-date">Due Date</Label>
+          <Input id="hw-due-date" type="date" />
+        </div>
+        <Button>Upload Homework</Button>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ClassRoster() {
+  const students = [
+    { id: "S001", name: "Alice Johnson", grade: "10A" },
+    { id: "S002", name: "Bob Williams", grade: "10A" },
+    { id: "S003", name: "Charlie Brown", grade: "10A" },
+    { id: "S004", name: "Diana Miller", grade: "10A" },
+  ];
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Class Roster</CardTitle>
+        <CardDescription>
+          List of students in your primary class.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Student ID</TableHead>
+              <TableHead>Name</TableHead>
+              <TableHead>Grade</TableHead>
+              <TableHead>Action</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {students.map((student) => (
+              <TableRow key={student.id}>
+                <TableCell>{student.id}</TableCell>
+                <TableCell>{student.name}</TableCell>
+                <TableCell>{student.grade}</TableCell>
+                <TableCell>
+                  <Button variant="outline" size="sm">
+                    View Profile
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function TeacherDashboard() {
   return (
-    <div className="grid gap-6">
+    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <h1 className="text-3xl font-bold font-headline">Teacher Dashboard</h1>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-headline flex items-center gap-2">
-              <FilePlus />
-              Upload Homework
-            </CardTitle>
-            <CardDescription>Assign new homework to a class.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label htmlFor="hw-subject">Subject</Label>
-              <Input id="hw-subject" placeholder="e.g., Mathematics" />
-            </div>
-            <div>
-              <Label htmlFor="hw-assignment">Assignment</Label>
-              <Textarea
-                id="hw-assignment"
-                placeholder="e.g., Chapter 5 exercises"
-              />
-            </div>
-            <div>
-              <Label htmlFor="hw-due-date">Due Date</Label>
-              <Input id="hw-due-date" type="date" />
-            </div>
-            <Button>Upload Homework</Button>
-          </CardContent>
-        </Card>
-        <TodoList storageKey="teacher-todos" />
-      </div>
+      <Tabs defaultValue="homework" className="space-y-4">
+        <TabsList>
+          <TabsTrigger value="homework">
+            <FilePlus className="mr-2 h-4 w-4" />
+            Homework
+          </TabsTrigger>
+          <TabsTrigger value="tasks">
+            <ListTodo className="mr-2 h-4 w-4" />
+            My Tasks
+          </TabsTrigger>
+          <TabsTrigger value="roster">
+            <Users className="mr-2 h-4 w-4" />
+            Class Roster
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="homework">
+          <HomeworkUploader />
+        </TabsContent>
+        <TabsContent value="tasks">
+          <TodoList storageKey="teacher-todos" />
+        </TabsContent>
+        <TabsContent value="roster">
+          <ClassRoster />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
