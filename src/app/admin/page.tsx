@@ -1,16 +1,13 @@
 "use client";
 
-import { BarChart as BarChartComponent } from "@/components/ui/bar-chart";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  CardDescription
+  CardDescription,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -18,142 +15,145 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { DataVizSuggester } from "@/components/dashboard/data-viz-suggester";
-import { overallPerformanceData, userRegistrations } from "@/lib/placeholder-data";
-import type { ChartConfig } from "@/components/ui/chart";
-import { UserPlus } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Progress } from "@/components/ui/progress";
 
-const performanceChartConfig = {
-  attendance: { label: "Attendance (%)", color: "hsl(var(--primary))" },
-  grades: { label: "Avg. Grades", color: "hsl(var(--chart-2))" },
-} satisfies ChartConfig;
+function StudentAttendance() {
+  const [selectedClass, setSelectedClass] = useState("5");
+  const attendancePercentage = Math.floor(Math.random() * 21) + 80; // Random between 80-100
 
-const registrationChartConfig = {
-    'new': { label: "New Users", color: "hsl(var(--primary))" },
-} satisfies ChartConfig
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Student Class-wise Attendance</CardTitle>
+        <CardDescription>
+          Select a class to view its attendance percentage.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <Select value={selectedClass} onValueChange={setSelectedClass}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Select Class" />
+          </SelectTrigger>
+          <SelectContent>
+            {Array.from({ length: 12 }, (_, i) => i + 1).map((grade) => (
+              <SelectItem key={grade} value={String(grade)}>
+                Class {grade}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <div>
+          <Label>Attendance for Class {selectedClass}</Label>
+          <div className="flex items-center gap-4">
+            <Progress value={attendancePercentage} className="w-[60%]" />
+            <span className="font-bold text-lg text-primary">{attendancePercentage}%</span>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+// Placeholder components for other tabs
+function TeacherAttendance() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Teacher Attendance</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p>Teacher attendance tracking will be shown here.</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function EventUploading() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Event Uploading</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p>Event uploading form will be shown here.</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function NewStudent() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Register New Student</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p>New student registration form will be shown here.</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function NewTeacher() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Register New Teacher</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p>New teacher registration form will be shown here.</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ClassPerformance() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Class Performance</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p>Class performance metrics will be shown here.</p>
+      </CardContent>
+    </Card>
+  );
+}
+
 
 export default function AdminDashboard() {
   return (
-    <div className="grid gap-6">
-      <h1 className="text-3xl font-bold font-headline">Admin Dashboard</h1>
+    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
+      <Tabs defaultValue="student-attendance" className="space-y-4">
+        <TabsList className="grid w-full grid-cols-3 md:grid-cols-6 h-auto">
+          <TabsTrigger value="student-attendance">Student Attendance</TabsTrigger>
+          <TabsTrigger value="teacher-attendance">Teacher Attendance</TabsTrigger>
+          <TabsTrigger value="event-uploading">Event Uploading</TabsTrigger>
+          <TabsTrigger value="new-student">New Student</TabsTrigger>
+          <TabsTrigger value="new-teacher">New Teacher</TabsTrigger>
+          <TabsTrigger value="class-performance">Class Performance</TabsTrigger>
+        </TabsList>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Quarterly Performance</CardTitle>
-            <CardDescription>
-              Overall attendance and average grades per quarter.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <BarChartComponent
-              data={overallPerformanceData}
-              chartConfig={performanceChartConfig}
-              className="h-64"
-            />
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>User Registrations</CardTitle>
-            <CardDescription>
-              New user registrations this month.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <BarChartComponent
-              data={userRegistrations}
-              chartConfig={registrationChartConfig}
-              layout="vertical"
-              className="h-64"
-            />
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="font-headline flex items-center gap-2">
-              <UserPlus />
-              Register New User
-            </CardTitle>
-            <CardDescription>Add a new student or teacher to the system.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <Label htmlFor="name">Full Name</Label>
-                    <Input id="name" placeholder="John Doe" />
-                </div>
-                <div>
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" placeholder="john.doe@example.com" />
-                </div>
-            </div>
-            <div>
-              <Label htmlFor="role">Role</Label>
-              <Select name="role">
-                <SelectTrigger id="role">
-                  <SelectValue placeholder="Select a role" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="student">Student</SelectItem>
-                  <SelectItem value="teacher">Teacher</SelectItem>
-                  <SelectItem value="admin">Admin</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <Button>Register User</Button>
-          </CardContent>
-        </Card>
-
-        <Card>
-            <CardHeader>
-                <CardTitle>Manage Attendance</CardTitle>
-                <CardDescription>View and edit attendance records.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Class</TableHead>
-                            <TableHead>Rate</TableHead>
-                            <TableHead>Action</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        <TableRow>
-                            <TableCell>Grade 10A</TableCell>
-                            <TableCell>95%</TableCell>
-                            <TableCell><Button variant="outline" size="sm">View</Button></TableCell>
-                        </TableRow>
-                        <TableRow>
-                            <TableCell>Grade 9B</TableCell>
-                            <TableCell>88%</TableCell>
-                            <TableCell><Button variant="outline" size="sm">View</Button></TableCell>
-                        </TableRow>
-                        <TableRow>
-                            <TableCell>Grade 11C</TableCell>
-                            <TableCell>91%</TableCell>
-                            <TableCell><Button variant="outline" size="sm">View</Button></TableCell>
-                        </TableRow>
-                    </TableBody>
-                </Table>
-            </CardContent>
-        </Card>
-      </div>
-      
-      <DataVizSuggester />
-
+        <TabsContent value="student-attendance">
+          <StudentAttendance />
+        </TabsContent>
+        <TabsContent value="teacher-attendance">
+          <TeacherAttendance />
+        </TabsContent>
+        <TabsContent value="event-uploading">
+          <EventUploading />
+        </TabsContent>
+        <TabsContent value="new-student">
+          <NewStudent />
+        </TabsContent>
+        <TabsContent value="new-teacher">
+          <NewTeacher />
+        </TabsContent>
+        <TabsContent value="class-performance">
+          <ClassPerformance />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
