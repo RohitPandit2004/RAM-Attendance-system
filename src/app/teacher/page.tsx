@@ -64,51 +64,46 @@ function HomeworkUploader() {
 }
 
 function ClassAttendance() {
-  const students = [
-    { id: "S001", name: "Alice Johnson", attendance: "95%" },
-    { id: "S002", name: "Bob Williams", attendance: "88%" },
-    { id: "S003", name: "Charlie Brown", attendance: "99%" },
-    { id: "S004", name: "Diana Miller", attendance: "92%" },
-    { id: "S005", name: "Ethan Hunt", attendance: "85%" },
-  ];
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Class Attendance</CardTitle>
-        <CardDescription>
-          Attendance records for your primary class.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Student ID</TableHead>
-              <TableHead>Name</TableHead>
-              <TableHead>Attendance</TableHead>
-              <TableHead>Action</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {students.map((student) => (
-              <TableRow key={student.id}>
-                <TableCell>{student.id}</TableCell>
-                <TableCell>{student.name}</TableCell>
-                <TableCell>{student.attendance}</TableCell>
-                <TableCell>
-                  <Button variant="outline" size="sm">
-                    View Records
-                  </Button>
-                </TableCell>
+    const classes = Array.from({ length: 10 }, (_, i) => ({
+      grade: `${i + 1}`,
+      attendance: `${Math.floor(Math.random() * (99 - 85 + 1)) + 85}%`, // Random attendance between 85% and 99%
+    }));
+  
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Class Attendance</CardTitle>
+          <CardDescription>
+            Overall attendance records for all classes.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Grade</TableHead>
+                <TableHead>Attendance Rate</TableHead>
+                <TableHead>Action</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-    </Card>
-  );
-}
+            </TableHeader>
+            <TableBody>
+              {classes.map((c) => (
+                <TableRow key={c.grade}>
+                  <TableCell>Grade {c.grade}</TableCell>
+                  <TableCell>{c.attendance}</TableCell>
+                  <TableCell>
+                    <Button variant="outline" size="sm">
+                      View Details
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    );
+  }
 
 export default function TeacherDashboard() {
   return (
