@@ -15,7 +15,7 @@ import {
   Settings,
   User,
   Users,
-  BarChart2,
+  BarChart,
   DollarSign,
 } from "lucide-react";
 
@@ -56,7 +56,6 @@ const studentLinks: NavLink[] = [
 
 const teacherLinks: NavLink[] = [
   { href: "/teacher", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/teacher/events", label: "Manage Events", icon: Calendar },
   { href: "/teacher/homework", label: "Upload Homework", icon: Book },
 ];
 
@@ -64,7 +63,7 @@ const adminLinks: NavLink[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/attendance", label: "Manage Attendance", icon: ClipboardList },
   { href: "/admin/users", label: "Register Users", icon: Users },
-  { href: "/admin/performance", label: "Performance", icon: BarChart2 },
+  { href: "/admin/performance", label: "Performance", icon: BarChart },
 ];
 
 const educationDeptLinks: NavLink[] = [
