@@ -54,7 +54,7 @@ export function LoginForm() {
       <CardContent>
         <form action={formAction} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="username">Username</Label>
+            <Label htmlFor="username" className="font-bold text-white">Username</Label>
             <Input
               id="username"
               name="username"
@@ -64,7 +64,7 @@ export function LoginForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password" className="font-bold text-white">Password</Label>
             <Input id="password" name="password" type="password" required />
           </div>
           
