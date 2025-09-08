@@ -17,6 +17,7 @@ import {
   Users,
   BarChart,
   DollarSign,
+  BarChart2,
 } from "lucide-react";
 
 import {
@@ -63,7 +64,7 @@ const adminLinks: NavLink[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/attendance", label: "Manage Attendance", icon: ClipboardList },
   { href: "/admin/users", label: "Register Users", icon: Users },
-  { href: "/admin/performance", label: "Performance", icon: BarChart },
+  { href: "/admin/performance", label: "Performance", icon: BarChart2 },
 ];
 
 const educationDeptLinks: NavLink[] = [
@@ -140,7 +141,7 @@ export function DashboardLayout({
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
             <Home className="size-6 text-primary" />
-            <h2 className="text-lg font-bold font-headline">RAM</h2>
+            <h2 className="text-lg font-bold font-headline">R . A . M</h2>
           </div>
         </SidebarHeader>
         <SidebarContent>
