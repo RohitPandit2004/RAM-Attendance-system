@@ -17,10 +17,15 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
+import { Label } from "@/components/ui/label";
 
 function StudentAttendance() {
   const [selectedClass, setSelectedClass] = useState("5");
-  const attendancePercentage = Math.floor(Math.random() * 21) + 80; // Random between 80-100
+  const [attendancePercentage, setAttendancePercentage] = useState(0);
+
+  useEffect(() => {
+    setAttendancePercentage(Math.floor(Math.random() * 21) + 80);
+  }, [selectedClass]);
 
   return (
     <Card>
