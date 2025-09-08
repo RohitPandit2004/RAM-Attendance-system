@@ -5,14 +5,8 @@ import { z } from "zod";
 import { redirect } from "next/navigation";
 
 const loginSchema = z.object({
-  email: z.string().email(),
+  username: z.string().min(1, "Username is required"),
   password: z.string().min(1, "Password is required"),
-  role: z.enum([
-    "student",
-    "teacher",
-"admin",
-    "education-department",
-  ]),
 });
 
 export async function handleLogin(prevState: any, formData: FormData) {
@@ -26,12 +20,31 @@ export async function handleLogin(prevState: any, formData: FormData) {
     };
   }
   
-  const { email, password, role } = validatedFields.data;
+  const { username, password } = validatedFields.data;
 
-  // In a real app, you'd validate email and password against a database.
-  if (email !== `${role}@ram.com` || password !== "password") {
+  if (password !== "1234") {
+    return {
+      message: "Invalid password.",
+    };
+  }
+
+  let role: string;
+  switch (username) {
+    case "stud001":
+      role = "student";
+      break;
+    case "teach001":
+      role = "teacher";
+      break;
+    case "admin001":
+      role = "admin";
+      break;
+    case "edu001":
+      role = "education-department";
+      break;
+    default:
       return {
-        message: "Invalid email or password.",
+        message: "Invalid username.",
       };
   }
 
