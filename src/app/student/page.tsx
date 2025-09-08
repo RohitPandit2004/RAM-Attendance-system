@@ -17,7 +17,7 @@ import { format } from "date-fns";
 import { useState, useEffect } from "react";
 
 function EventsList() {
-  const [events, setEvents] = useState(eventsData);
+  const [events, setEvents] = useState<typeof eventsData>([]);
   const storageKey = "student-events";
 
   useEffect(() => {
@@ -27,7 +27,7 @@ function EventsList() {
         setEvents(JSON.parse(storedEvents));
       } else {
         // Initialize with default data if nothing is in localStorage
-        localStorage.setItem(storageKey, JSON.stringify(eventsData));
+        setEvents(eventsData);
       }
     } catch (error) {
       console.error("Failed to parse events from localStorage", error);
@@ -37,16 +37,26 @@ function EventsList() {
   }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(events));
-    } catch (error) {
-      console.error("Failed to save events to localStorage", error);
+    // Avoid writing the initial empty array to localStorage
+    if (events.length > 0) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(events));
+      } catch (error) {
+        console.error("Failed to save events to localStorage", error);
+      }
+    } else if (localStorage.getItem(storageKey)) {
+        // Clear localStorage if all events are deleted
+        localStorage.removeItem(storageKey);
     }
   }, [events]);
 
 
   const handleDelete = (id: number) => {
-    setEvents(events.filter(event => event.id !== id));
+    const updatedEvents = events.filter(event => event.id !== id);
+    setEvents(updatedEvents);
+    if (updatedEvents.length === 0) {
+        localStorage.removeItem(storageKey);
+    }
   };
 
   return (
