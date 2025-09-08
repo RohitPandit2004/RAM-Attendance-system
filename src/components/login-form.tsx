@@ -1,11 +1,10 @@
 
 "use client";
 
-import { useEffect, useState, useActionState } from "react";
+import { useEffect, useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import Image from "next/image";
-import { RefreshCw, LogIn, Loader2 } from "lucide-react";
-import { handleLogin, getCaptchaImage } from "@/lib/actions";
+import { LogIn, Loader2 } from "lucide-react";
+import { handleLogin } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 
 import { Button } from "@/components/ui/button";
@@ -25,7 +24,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Skeleton } from "./ui/skeleton";
 
 const initialState = {
   message: "",
@@ -44,30 +42,6 @@ function SubmitButton() {
 export function LoginForm() {
   const [state, formAction] = useActionState(handleLogin, initialState);
   const { toast } = useToast();
-  const [captchaImage, setCaptchaImage] = useState<string | null>(null);
-  const [captchaText, setCaptchaText] = useState<string | null>(null);
-  const [isCaptchaLoading, setIsCaptchaLoading] = useState(true);
-
-  const fetchCaptcha = async () => {
-    setIsCaptchaLoading(true);
-    const { success, image, text } = await getCaptchaImage();
-    if (success && image && text) {
-      setCaptchaImage(image);
-      setCaptchaText(text);
-    } else {
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Could not load CAPTCHA. Please refresh.",
-      });
-    }
-    setIsCaptchaLoading(false);
-  };
-
-  useEffect(() => {
-    fetchCaptcha();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   useEffect(() => {
     if (state?.message) {
@@ -76,8 +50,6 @@ export function LoginForm() {
         title: "Login Failed",
         description: state.message,
       });
-      // Refresh captcha on failed login
-      fetchCaptcha();
     }
   }, [state, toast]);
 
@@ -121,47 +93,7 @@ export function LoginForm() {
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="captcha">CAPTCHA</Label>
-            <div className="flex items-center gap-2 rounded-md border border-input p-2">
-              <div className="relative h-12 w-40 flex-shrink-0">
-                {isCaptchaLoading ? (
-                  <Skeleton className="h-full w-full" />
-                ) : (
-                  captchaImage && (
-                    <Image
-                      src={captchaImage}
-                      alt="CAPTCHA image"
-                      layout="fill"
-                      objectFit="contain"
-                    />
-                  )
-                )}
-              </div>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                onClick={fetchCaptcha}
-                disabled={isCaptchaLoading}
-                aria-label="Refresh CAPTCHA"
-              >
-                <RefreshCw className={`h-4 w-4 ${isCaptchaLoading ? 'animate-spin' : ''}`} />
-              </Button>
-            </div>
-            <Input
-              id="captcha"
-              name="captcha"
-              type="text"
-              placeholder="Enter the answer"
-              className="font-code"
-              required
-            />
-            {captchaText && (
-              <input type="hidden" name="captchaText" value={captchaText} />
-            )}
-          </div>
-
+          
           <SubmitButton />
         </form>
       </CardContent>
