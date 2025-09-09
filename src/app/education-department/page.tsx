@@ -66,6 +66,55 @@ export default function EducationDepartmentPage({ dashboardRef }: { dashboardRef
     }
   };
 
+  const handleExportCSV = () => {
+    const school = allSchoolData.find((s) => s.id === selectedSchoolId);
+    if (!school) {
+      toast({
+        variant: "destructive",
+        title: "Export Error",
+        description: "Please select a school to export data.",
+      });
+      return;
+    }
+
+    let csvContent = "data:text/csv;charset=utf-8,";
+
+    // School Info
+    csvContent += "School Information\n";
+    csvContent += `Name,ID,Type,Address,Total Enrollment,Teacher-Student Ratio,Vacant Positions\n`;
+    csvContent += `"${school.name}","${school.id}","${school.type}","${school.address}",${school.totalEnrolment},${school.teacherStudentRatio},${school.vacantPositions}\n`;
+    csvContent += "\n";
+
+    // Teacher Data
+    if (school.teacherData && school.teacherData.length > 0) {
+      csvContent += "Teacher Data\n";
+      csvContent += "Name,Contact,Attendance (%)\n";
+      school.teacherData.forEach(teacher => {
+        csvContent += `"${teacher.name}","${teacher.contact}",${teacher.attendance}\n`;
+      });
+      csvContent += "\n";
+    }
+
+    // Finance Data
+    if (school.costBreakdown && school.costBreakdown.length > 0) {
+      csvContent += "Financial Breakdown\n";
+      csvContent += "Category,Allocation,Expenditure,Status\n";
+      school.costBreakdown.forEach(item => {
+        csvContent += `"${item.category}",${item.allocation},${item.expenditure},${item.status}\n`;
+      });
+      csvContent += "\n";
+    }
+
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `${school.name.replace(/\s+/g, '_')}_report.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+
   const selectedSchool =
     allSchoolData.find((school) => school.id === selectedSchoolId) || null;
 
@@ -126,7 +175,7 @@ export default function EducationDepartmentPage({ dashboardRef }: { dashboardRef
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
         <div className="relative md:col-span-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input placeholder="Search..." className="pl-10" />
@@ -160,6 +209,10 @@ export default function EducationDepartmentPage({ dashboardRef }: { dashboardRef
         <Button onClick={handleGenerateClick} disabled={!selectedSchoolId || isGenerating} className="md:col-span-1 w-full text-base py-6">
           {isGenerating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Generate Dashboard
+        </Button>
+        <Button onClick={handleExportCSV} disabled={!selectedSchoolId} className="md:col-span-1 w-full text-base py-6">
+            <Download className="mr-2 h-4 w-4" />
+            Export to CSV
         </Button>
       </div>
 
