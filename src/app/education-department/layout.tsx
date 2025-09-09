@@ -46,20 +46,18 @@ export default function EducationDepartmentLayout({
         const width = pdfWidth;
         let height = width / ratio;
 
-        if (height > pdfHeight) {
-            height = pdfHeight;
-        }
-
+        // Check if content exceeds one page and handle pagination
+        const pageHeight = pdfHeight - 20; // with some margin
         let position = 0;
         
         pdf.addImage(imgData, 'PNG', 0, position, width, height);
-        let heightLeft = canvas.height * (width / canvas.width) - pdfHeight;
+        let heightLeft = height - pageHeight;
         
         while (heightLeft > 0) {
-            position = -pdfHeight;
+            position = -pageHeight;
             pdf.addPage();
             pdf.addImage(imgData, 'PNG', 0, position, width, height);
-            heightLeft -= pdfHeight;
+            heightLeft -= pageHeight;
         }
 
         pdf.save(`school-dashboard-report.pdf`);
