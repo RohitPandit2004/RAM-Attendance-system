@@ -84,22 +84,43 @@ export const attendanceData = [
 
   export const schoolData = [
     {
+      id: "SCH-001",
       name: "Northwood High",
+      address: "123 Main St",
+      type: "K-10 School",
+      totalEnrolment: 1100,
       attendanceRate: 92,
       graduationRate: 88,
       teacherStudentRatio: "1:22",
     },
     {
+      id: "SCH-002",
       name: "Riverdale Secondary",
+      address: "456 Oak Ave",
+      type: "K-10 School",
+      totalEnrolment: 1250,
       attendanceRate: 89,
       graduationRate: 85,
       teacherStudentRatio: "1:25",
     },
     {
+      id: "SCH-035",
+      name: "International Scholars",
+      address: "545 International Dr",
+      type: "K-10 School",
+      totalEnrolment: 1100,
+      attendanceRate: 95,
+      graduationRate: 94,
+      teacherStudentRatio: "1:18",
+    },
+    {
+      id: "SCH-004",
       name: "Mountain View Academy",
+      address: "789 Pine Ln",
+      type: "K-10 School",
+      totalEnrolment: 950,
       attendanceRate: 95,
       graduationRate: 94,
       teacherStudentRatio: "1:18",
     },
   ];
-  

@@ -8,3 +8,14 @@ export type NavLink = {
   label: string;
   icon: LucideIcon;
 };
+
+export type School = {
+    id: string;
+    name: string;
+    address: string;
+    type: string;
+    totalEnrolment: number;
+    attendanceRate: number;
+    graduationRate: number;
+    teacherStudentRatio: string;
+};

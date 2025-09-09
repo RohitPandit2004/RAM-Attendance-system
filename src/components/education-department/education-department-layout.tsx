@@ -20,8 +20,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useState } from "react";
-import { SchoolDashboard } from "./school-dashboard";
+import { useState, Children, cloneElement, isValidElement } from "react";
+import { schoolData } from "@/lib/placeholder-data";
+import { School } from "@/lib/types";
 
 
 export function EducationDepartmentDashboardLayout({
@@ -30,6 +31,25 @@ export function EducationDepartmentDashboardLayout({
   children: React.ReactNode;
 }) {
   const [showDashboard, setShowDashboard] = useState(false);
+  const [selectedSchool, setSelectedSchool] = useState<School | null>(null);
+
+  const handleGenerateDashboard = () => {
+    if (selectedSchool) {
+        setShowDashboard(true);
+    } else {
+        // Optionally, show a toast or message to select a school first.
+        alert("Please select a school first.");
+    }
+  }
+
+  const childrenWithProps = Children.map(children, child => {
+    if (isValidElement(child)) {
+      // @ts-expect-error - selectedSchool and showDashboard are valid props
+      return cloneElement(child, { selectedSchool, showDashboard });
+    }
+    return child;
+  });
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
        <header className="sticky top-0 flex h-16 items-center justify-between border-b bg-background px-6 gap-4 z-50">
@@ -124,21 +144,21 @@ export function EducationDepartmentDashboardLayout({
                 <SelectItem value="9-10">9-10</SelectItem>
               </SelectContent>
             </Select>
-            <Select>
+            <Select onValueChange={(value) => setSelectedSchool(schoolData.find(s => s.id === value) || null)}>
               <SelectTrigger>
                 <SelectValue placeholder="Select a School" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="school1">Northwood High</SelectItem>
-                <SelectItem value="school2">Riverdale Secondary</SelectItem>
-                <SelectItem value="school3">Mountain View Academy</SelectItem>
+                {schoolData.map(school => (
+                    <SelectItem key={school.id} value={school.id}>{school.name}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
-            <Button className="w-full bg-primary/80 hover:bg-primary" onClick={() => setShowDashboard(true)}>Generate Dashboard</Button>
+            <Button className="w-full bg-primary/80 hover:bg-primary" onClick={handleGenerateDashboard}>Generate Dashboard</Button>
           </div>
         </div>
         
-        { !showDashboard ? children : <SchoolDashboard /> }
+        { childrenWithProps }
       </main>
     </div>
   );

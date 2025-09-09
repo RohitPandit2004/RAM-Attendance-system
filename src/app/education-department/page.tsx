@@ -9,10 +9,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { SchoolDashboard } from "@/components/education-department/school-dashboard";
-import { useState } from "react";
+import { School } from "@/lib/types";
 
-export default function EducationDepartmentDashboard() {
-  const [showDashboard, setShowDashboard] = useState(false);
+export default function EducationDepartmentDashboard({ selectedSchool, showDashboard }: { selectedSchool: School | null, showDashboard: boolean }) {
 
   return (
     <div>
@@ -28,7 +27,7 @@ export default function EducationDepartmentDashboard() {
                 </CardContent>
             </Card>
         ) : (
-            <SchoolDashboard />
+            <SchoolDashboard school={selectedSchool} />
         )}
     </div>
   );
