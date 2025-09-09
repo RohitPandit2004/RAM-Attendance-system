@@ -7,10 +7,7 @@ import {
   Users,
   UserCheck,
   UserX,
-  GraduationCap,
-  MapPin,
   Search,
-  School as SchoolIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -19,7 +16,6 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-  CardDescription,
 } from "@/components/ui/card";
 import {
   Select,
@@ -29,34 +25,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { schoolData as allSchoolData } from "@/lib/placeholder-data";
-import { School } from "@/lib/types";
 import { summarizeStudentData } from "@/ai/flows/summarize-student-data";
 import { Input } from "@/components/ui/input";
 import { SchoolDashboard } from "@/components/education-department/school-dashboard";
+import { School } from "@/lib/types";
 
-const kpiData = {
-  totalSchools: {
-    value: "1,250",
-    change: "+20.1% from last month",
-    icon: Building,
-  },
-  totalEnrollment: {
-    value: "450,230",
-    change: "+18.3% from last month",
-    icon: Users,
-  },
-  avgAttendance: {
-    value: "92.5%",
-    change: "+2.1% from last month",
-    icon: UserCheck,
-  },
-  vacantTeachers: {
-    value: "78",
-    change: "-5 from last month",
-    icon: UserX,
-    color: "text-red-500",
-  },
-};
 
 export default function EducationDepartmentPage() {
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
@@ -148,12 +121,13 @@ export default function EducationDepartmentPage() {
         </div>
         <Select>
           <SelectTrigger className="md:col-span-1">
-            <SelectValue placeholder="School Type: 1-10" />
+            <SelectValue placeholder="Select School Type" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="k10">K-10 School</SelectItem>
-            <SelectItem value="k12">K-12 School</SelectItem>
-            <SelectItem value="6-12">6-12 School</SelectItem>
+            <SelectItem value="1-5">1-5</SelectItem>
+            <SelectItem value="6-8">6-8</SelectItem>
+            <SelectItem value="9-10">9-10</SelectItem>
+            <SelectItem value="1-10">1-10</SelectItem>
           </SelectContent>
         </Select>
         <Select
