@@ -504,13 +504,26 @@ function NewTeacher() {
 }
 
 function ClassPerformance() {
+  const [selectedClass, setSelectedClass] = useState("1");
   return (
     <Card>
       <CardHeader>
         <CardTitle>Class Performance</CardTitle>
+        <CardDescription>Select a class to view its performance.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p>Class performance metrics will be shown here.</p>
+        <Select value={selectedClass} onValueChange={setSelectedClass}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Select Class" />
+          </SelectTrigger>
+          <SelectContent>
+            {Array.from({ length: 10 }, (_, i) => i + 1).map((grade) => (
+              <SelectItem key={grade} value={String(grade)}>
+                Class {grade}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </CardContent>
     </Card>
   );
