@@ -90,30 +90,6 @@ function UserNav({ role }: { role: Role }) {
   );
 }
 
-function NavLinksDropdown({ links, role }: { links: NavLink[]; role: Role }) {
-  const pathname = usePathname();
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost">
-          Navigation
-          <ChevronDown className="ml-2 h-4 w-4" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56">
-        {links.map((link) => (
-          <DropdownMenuItem key={link.href} asChild>
-            <Link href={link.href}>
-              <link.icon className="mr-2 h-4 w-4" />
-              <span>{link.label}</span>
-            </Link>
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
 export function DashboardLayout({
   children,
   role,
@@ -122,6 +98,7 @@ export function DashboardLayout({
   role: Role;
 }) {
   const links = navLinks[role];
+  const pathname = usePathname();
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[280px_1fr]">
@@ -146,7 +123,11 @@ export function DashboardLayout({
             </SheetContent>
           </Sheet>
 
-          <NavLinksDropdown links={links} role={role} />
+          <Link href={`/${role}`} className="flex items-center gap-2 font-semibold">
+            <Image src="https://i.postimg.cc/bY05mZYh/upscalemedia-transformed.png" alt="RAM Logo" width={32} height={32} />
+            <span className="">R . A . M</span>
+          </Link>
+
           <div className="w-full flex-1" />
           <InstructionsDialog role={role} />
           <UserNav role={role} />
