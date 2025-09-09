@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Download, HelpCircle, LogOut } from "lucide-react";
+import { HelpCircle, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
@@ -24,14 +24,6 @@ export default function EducationDepartmentLayout({
           <h2 className="text-lg font-bold font-headline">R . A . M</h2>
         </div>
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="sm">
-            <Download className="mr-2 h-4 w-4" />
-            Export to CSV
-          </Button>
-          <Button variant="ghost" size="sm">
-            <Download className="mr-2 h-4 w-4" />
-            Export to PDF
-          </Button>
           <Button variant="ghost" size="sm" className="text-sm">
             <HelpCircle className="mr-2 h-4 w-4" />
             Instructions

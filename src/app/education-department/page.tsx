@@ -1,13 +1,17 @@
 
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useRef } from "react";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
 import {
   Building,
   Users,
   UserCheck,
   UserX,
   Search,
+  Download,
+  Loader2,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -29,30 +33,87 @@ import { summarizeStudentData } from "@/ai/flows/summarize-student-data";
 import { Input } from "@/components/ui/input";
 import { SchoolDashboard } from "@/components/education-department/school-dashboard";
 import { School } from "@/lib/types";
+import { useToast } from "@/hooks/use-toast";
 
 
 export default function EducationDepartmentPage() {
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
   const [showDashboard, setShowDashboard] = useState(false);
   const [isGenerating, startTransition] = useTransition();
+  const [isExporting, setIsExporting] = useState(false);
   const [studentSummary, setStudentSummary] = useState<string | null>(null);
+  const dashboardRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
   const handleGenerateClick = () => {
     if (selectedSchoolId) {
       setShowDashboard(true);
       startTransition(async () => {
+        setStudentSummary(null);
         const school = allSchoolData.find((s) => s.id === selectedSchoolId);
         if (school) {
-          const summary = await summarizeStudentData({
-            schoolName: school.name,
-          });
-          setStudentSummary(summary.summary);
+          try {
+            const summary = await summarizeStudentData({
+              schoolName: school.name,
+            });
+            setStudentSummary(summary.summary);
+          } catch(e) {
+            toast({
+              variant: "destructive",
+              title: "Error",
+              description: "Could not generate AI summary.",
+            });
+          }
         }
       });
     } else {
       setShowDashboard(false);
     }
   };
+
+  const handleExportPDF = () => {
+    if (!dashboardRef.current) return;
+    setIsExporting(true);
+    
+    html2canvas(dashboardRef.current, {
+        scale: 2,
+        useCORS: true,
+    }).then((canvas) => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const canvasWidth = canvas.width;
+        const canvasHeight = canvas.height;
+        const ratio = canvasWidth / canvasHeight;
+        const width = pdfWidth;
+        const height = width / ratio;
+
+        let position = 0;
+        let heightLeft = height;
+
+        pdf.addImage(imgData, 'PNG', 0, position, width, height);
+        heightLeft -= pdfHeight;
+
+        while (heightLeft > 0) {
+            position = heightLeft - height;
+            pdf.addPage();
+            pdf.addImage(imgData, 'PNG', 0, position, width, height);
+            heightLeft -= pdfHeight;
+        }
+
+        pdf.save(`school-dashboard-${selectedSchool?.id || 'report'}.pdf`);
+        setIsExporting(false);
+    }).catch(err => {
+        console.error("Error exporting to PDF", err);
+        toast({
+            variant: "destructive",
+            title: "Export Error",
+            description: "Could not export the dashboard to PDF.",
+        });
+        setIsExporting(false);
+    });
+};
 
   const selectedSchool =
     allSchoolData.find((school) => school.id === selectedSchoolId) || null;
@@ -114,7 +175,7 @@ export default function EducationDepartmentPage() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
         <div className="relative md:col-span-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input placeholder="Search..." className="pl-10" />
@@ -145,12 +206,17 @@ export default function EducationDepartmentPage() {
             ))}
           </SelectContent>
         </Select>
-        <Button onClick={handleGenerateClick} disabled={!selectedSchoolId} className="md:col-span-1 w-full text-base py-6">
+        <Button onClick={handleGenerateClick} disabled={!selectedSchoolId || isGenerating} className="md:col-span-1 w-full text-base py-6">
+          {isGenerating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Generate Dashboard
+        </Button>
+        <Button onClick={handleExportPDF} disabled={isExporting || !showDashboard} className="md:col-span-1 w-full text-base py-6">
+            {isExporting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
+            Export to PDF
         </Button>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6" ref={dashboardRef}>
         {showDashboard && selectedSchool ? (
           <SchoolDashboard
             school={selectedSchool}
