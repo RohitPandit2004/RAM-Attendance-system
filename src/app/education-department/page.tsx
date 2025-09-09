@@ -11,6 +11,8 @@ import {
   Download,
   Loader2,
 } from "lucide-react";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -33,11 +35,13 @@ import { SchoolDashboard } from "@/components/education-department/school-dashbo
 import { School } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 
-export default function EducationDepartmentPage({ dashboardRef }: { dashboardRef?: React.RefObject<HTMLDivElement> }) {
+export default function EducationDepartmentPage() {
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
   const [showDashboard, setShowDashboard] = useState(false);
   const [isGenerating, startTransition] = useTransition();
+  const [isExporting, setIsExporting] = useState(false);
   const [studentSummary, setStudentSummary] = useState<string | null>(null);
+  const dashboardRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
   const handleGenerateClick = () => {
@@ -113,6 +117,64 @@ export default function EducationDepartmentPage({ dashboardRef }: { dashboardRef
     link.click();
     document.body.removeChild(link);
   };
+  
+  const handleExportPDF = () => {
+    if (!dashboardRef.current) {
+        toast({
+            variant: "destructive",
+            title: "Export Error",
+            description: "Could not find the dashboard content to export.",
+        });
+        return;
+    };
+
+    setIsExporting(true);
+    
+    html2canvas(dashboardRef.current, {
+        scale: 2,
+        useCORS: true,
+    }).then((canvas) => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const canvasWidth = canvas.width;
+        const canvasHeight = canvas.height;
+        const ratio = canvasWidth / canvasHeight;
+        let width = pdfWidth;
+        let height = width / ratio;
+
+        // Handle pagination
+        if (height > pdfHeight) {
+            height = pdfHeight;
+            width = height * ratio;
+        }
+
+        let position = 0;
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        
+        pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, height);
+        let heightLeft = canvas.height * (pdfWidth / canvas.width) - pageHeight;
+        
+        while (heightLeft > 0) {
+            position = -pageHeight;
+            pdf.addPage();
+            pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, height);
+            heightLeft -= pageHeight;
+        }
+        
+        pdf.save(`school-dashboard-report.pdf`);
+        setIsExporting(false);
+    }).catch(err => {
+        console.error("Error exporting to PDF", err);
+        toast({
+            variant: "destructive",
+            title: "Export Error",
+            description: "Could not export the dashboard to PDF.",
+        });
+        setIsExporting(false);
+    });
+};
 
 
   const selectedSchool =
@@ -175,7 +237,7 @@ export default function EducationDepartmentPage({ dashboardRef }: { dashboardRef
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-6 gap-4 items-center">
         <div className="relative md:col-span-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input placeholder="Search..." className="pl-10" />
@@ -210,6 +272,10 @@ export default function EducationDepartmentPage({ dashboardRef }: { dashboardRef
           {isGenerating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Generate Dashboard
         </Button>
+        <Button onClick={handleExportPDF} disabled={isExporting || !selectedSchoolId} className="md:col-span-1 w-full text-base py-6">
+            {isExporting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
+            Export to PDF
+          </Button>
         <Button onClick={handleExportCSV} disabled={!selectedSchoolId} className="md:col-span-1 w-full text-base py-6">
             <Download className="mr-2 h-4 w-4" />
             Export to CSV
