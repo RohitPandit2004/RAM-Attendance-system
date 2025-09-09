@@ -15,7 +15,7 @@ export default function EducationDepartmentDashboard({ selectedSchool, showDashb
 
   return (
     <div>
-        {!showDashboard ? (
+        {!showDashboard || !selectedSchool ? (
             <Card className="text-center">
                 <CardHeader>
                     <CardTitle>Welcome</CardTitle>
