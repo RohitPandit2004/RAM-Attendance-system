@@ -360,5 +360,14 @@ export const financeData = [
     { category: 'Supplies', allocated: 100000, spent: 80000 },
 ];
 
-export const eventsData = [];
-export const homeworkData = [];
+export const eventsData = [
+    { id: 1, date: '2024-08-15', title: 'Annual Sports Day', description: 'Track and field events, team sports, and awards ceremony.' },
+    { id: 2, date: '2024-09-05', title: 'Science Fair', description: 'Exhibition of student projects and experiments.' },
+    { id: 3, date: '2024-09-20', title: 'Parent-Teacher Meeting', description: 'Discuss student progress for the first term.' },
+];
+
+export const homeworkData = [
+    { title: 'Algebra Equations', subject: 'Mathematics', description: 'Complete exercises 1-10 from Chapter 5.' },
+    { title: 'The Great Gatsby Essay', subject: 'English Literature', description: 'Write a 500-word essay on the symbolism of the green light.' },
+    { title: 'Photosynthesis Diagram', subject: 'Biology', description: 'Draw and label a diagram of the photosynthesis process.' },
+];
