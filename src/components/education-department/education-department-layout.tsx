@@ -20,10 +20,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useState, Children, cloneElement, isValidElement } from "react";
+import { useState, Children, cloneElement, isValidElement, useTransition } from "react";
 import { schoolData } from "@/lib/placeholder-data";
 import { School } from "@/lib/types";
 import { summarizeStudentData } from "@/ai/flows/summarize-student-data";
+import { useToast } from "@/hooks/use-toast";
 
 
 export function EducationDepartmentDashboardLayout({
@@ -31,26 +32,42 @@ export function EducationDepartmentDashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const [isPending, startTransition] = useTransition();
   const [showDashboard, setShowDashboard] = useState(false);
   const [selectedSchool, setSelectedSchool] = useState<School | null>(null);
   const [studentSummary, setStudentSummary] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const handleGenerateDashboard = async () => {
     if (selectedSchool) {
-        setShowDashboard(true);
-        const summary = await summarizeStudentData({schoolName: selectedSchool.name});
-        setStudentSummary(summary.summary);
+      setShowDashboard(true);
+      startTransition(async () => {
+        try {
+          const summary = await summarizeStudentData({schoolName: selectedSchool.name});
+          setStudentSummary(summary.summary);
+        } catch (error) {
+          console.error(error);
+          toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not generate AI summary.",
+          });
+        }
+      });
 
     } else {
-        // Optionally, show a toast or message to select a school first.
-        alert("Please select a school first.");
+        toast({
+            variant: "destructive",
+            title: "No School Selected",
+            description: "Please select a school before generating the dashboard.",
+        });
     }
   }
 
   const childrenWithProps = Children.map(children, child => {
     if (isValidElement(child)) {
       // @ts-expect-error - selectedSchool and showDashboard are valid props
-      return cloneElement(child, { selectedSchool, showDashboard, studentSummary });
+      return cloneElement(child, { selectedSchool, showDashboard, studentSummary, isGenerating: isPending });
     }
     return child;
   });
@@ -97,7 +114,7 @@ export function EducationDepartmentDashboardLayout({
                 </CardHeader>
                 <CardContent>
                     <div className="text-3xl font-bold">1,250</div>
-                    <p className="text-xs text-green-600">+20.1% from last month</p>
+                    <p className="text-xs text-muted-foreground">+20.1% from last month</p>
                 </CardContent>
             </Card>
             <Card>
@@ -107,7 +124,7 @@ export function EducationDepartmentDashboardLayout({
                 </CardHeader>
                 <CardContent>
                     <div className="text-3xl font-bold">450,230</div>
-                    <p className="text-xs text-green-600">+18.3% from last month</p>
+                    <p className="text-xs text-muted-foreground">+18.3% from last month</p>
                 </CardContent>
             </Card>
             <Card>
@@ -117,7 +134,7 @@ export function EducationDepartmentDashboardLayout({
                 </CardHeader>
                 <CardContent>
                     <div className="text-3xl font-bold">92.5%</div>
-                    <p className="text-xs text-green-600">+2.1% from last month</p>
+                    <p className="text-xs text-muted-foreground">+2.1% from last month</p>
                 </CardContent>
             </Card>
             <Card>
@@ -126,8 +143,8 @@ export function EducationDepartmentDashboardLayout({
                     <UserX className="h-5 w-5 text-red-500" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-3xl font-bold">78</div>
-                    <p className="text-xs text-red-500">-5 from last month</p>
+                    <div className="text-3xl font-bold text-red-500">78</div>
+                    <p className="text-xs text-muted-foreground">-5 from last month</p>
                 </CardContent>
             </Card>
         </div>
@@ -159,7 +176,9 @@ export function EducationDepartmentDashboardLayout({
                 ))}
               </SelectContent>
             </Select>
-            <Button className="w-full bg-primary/80 hover:bg-primary" onClick={handleGenerateDashboard}>Generate Dashboard</Button>
+            <Button className="w-full bg-primary/80 hover:bg-primary" onClick={handleGenerateDashboard} disabled={isPending}>
+                {isPending ? 'Generating...' : 'Generate Dashboard'}
+            </Button>
           </div>
         </div>
         

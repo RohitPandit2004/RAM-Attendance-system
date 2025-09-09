@@ -7,12 +7,11 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
-  CardFooter
 } from "@/components/ui/card";
 import { School } from "@/lib/types";
-import { GraduationCap, MapPin, Building, Users, BarChart, LineChart, Donut, CheckCircle, XCircle, FileText, AlertTriangle } from "lucide-react";
+import { GraduationCap, MapPin, Building, Users, AlertTriangle } from "lucide-react";
 import "./school-dashboard.css";
-import { ResponsiveContainer, PieChart, Pie, Cell, Legend, Line, XAxis, YAxis, Tooltip, Bar } from "recharts";
+import { ResponsiveContainer, PieChart, Pie, Cell, Legend, Line, XAxis, YAxis, Tooltip, Bar, BarChart, LineChart } from "recharts";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
 import { Progress } from "../ui/progress";
@@ -29,10 +28,10 @@ const InfoItem = ({ icon: Icon, title, value }: { icon: React.ElementType, title
 );
 
 const casteData = [
-    { name: 'SC', value: 18, color: '#FF6384' },
-    { name: 'ST', value: 12, color: '#36A2EB' },
-    { name: 'OBC', value: 45, color: '#FFCE56' },
-    { name: 'General', value: 25, color: '#4BC0C0' },
+    { name: 'SC', value: 18, color: 'hsl(var(--chart-1))' },
+    { name: 'ST', value: 12, color: 'hsl(var(--chart-2))' },
+    { name: 'OBC', value: 45, color: 'hsl(var(--chart-3))' },
+    { name: 'General', value: 25, color: 'hsl(var(--chart-4))' },
 ];
 
 const academicPerformanceData = [
@@ -89,7 +88,7 @@ const costBreakdown = [
     { category: 'Supplies', allocation: 100000, expenditure: 80000, status: 'Paid' },
 ];
 
-export function SchoolDashboard({ school, studentSummary }: { school: School | null, studentSummary: string | null }) {
+export function SchoolDashboard({ school, studentSummary, isGenerating }: { school: School | null, studentSummary: string | null, isGenerating: boolean }) {
     if (!school) {
         return null;
     }
@@ -117,7 +116,7 @@ export function SchoolDashboard({ school, studentSummary }: { school: School | n
                     <CardTitle>AI-Generated Summary</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-sm text-muted-foreground">{studentSummary || "Generating summary..."}</p>
+                    <p className="text-sm text-muted-foreground">{isGenerating ? "Generating summary..." : studentSummary || "No summary available."}</p>
                 </CardContent>
             </Card>
             <Card className="lg:col-span-3">
@@ -298,7 +297,7 @@ export function SchoolDashboard({ school, studentSummary }: { school: School | n
                                     <TableCell>₹{item.allocation.toLocaleString()}</TableCell>
                                     <TableCell>₹{item.expenditure.toLocaleString()}</TableCell>
                                     <TableCell>
-                                        <Badge variant={item.status === 'Paid' ? 'secondary' : 'default'} className={item.status === 'Paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}>
+                                        <Badge variant={item.status === 'Paid' ? 'default' : 'destructive'} className={item.status === 'Paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}>
                                             {item.status}
                                         </Badge>
                                     </TableCell>
