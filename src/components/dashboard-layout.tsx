@@ -130,7 +130,12 @@ export function DashboardLayout({
 
           <div className="w-full flex-1" />
           <InstructionsDialog role={role} />
-          <UserNav role={role} />
+          <Button variant="ghost" size="sm" asChild>
+            <Link href="/">
+              <LogOut className="mr-2 h-4 w-4" />
+              Logout
+            </Link>
+          </Button>
         </header>
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 bg-background">
           {children}
