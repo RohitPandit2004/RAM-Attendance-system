@@ -135,17 +135,6 @@ export function EducationDepartmentDashboardLayout({
           </div>
         </div>
 
-        <div className="flex justify-between items-center fixed bottom-4 left-4 right-4">
-            <Avatar className="h-9 w-9">
-                <AvatarFallback className="bg-gray-800 text-white">N</AvatarFallback>
-            </Avatar>
-            <Link href="/">
-                <Avatar className="h-9 w-9">
-                    <AvatarFallback className="bg-gray-800 text-white">V</AvatarFallback>
-                </Avatar>
-            </Link>
-        </div>
-
         {children}
       </main>
     </div>
