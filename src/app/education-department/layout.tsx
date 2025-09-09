@@ -1,5 +1,5 @@
-import { EducationDepartmentDashboardLayout } from "@/components/education-department/education-department-layout";
 import { ReactNode } from "react";
+import { EducationDepartmentDashboardLayout } from "@/components/education-department/education-department-layout";
 
 export default function EducationDepartmentLayout({
   children,
@@ -9,6 +9,6 @@ export default function EducationDepartmentLayout({
   return (
     <EducationDepartmentDashboardLayout>
       {children}
-    </EducationDepartmentDashboardLayout>
+    </Education-department-dashboard-layout>
   );
 }

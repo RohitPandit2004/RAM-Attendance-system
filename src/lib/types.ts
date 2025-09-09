@@ -22,15 +22,16 @@ export type School = {
     name: string;
     address: string;
     type: string;
+    district?: string; // made optional for backward compatibility
     totalEnrolment: number;
-    // Detailed data
-    casteData: CasteDataItem[];
-    academicPerformanceData: AcademicPerformanceDataItem[];
-    attendanceData: AttendanceDataItem[];
-    passFailData: PassFailDataItem[];
-    teacherData: TeacherDataItem[];
-    financeData: FinanceDataItem[];
-    costBreakdown: CostBreakdownItem[];
-    teacherStudentRatio: string;
-    vacantPositions: number;
+    // Detailed data (making optional for simplicity in this context)
+    casteData?: CasteDataItem[];
+    academicPerformanceData?: AcademicPerformanceDataItem[];
+    attendanceData?: AttendanceDataItem[];
+    passFailData?: PassFailDataItem[];
+    teacherData?: TeacherDataItem[];
+    financeData?: FinanceDataItem[];
+    costBreakdown?: CostBreakdownItem[];
+    teacherStudentRatio?: string;
+    vacantPositions?: number;
 };
