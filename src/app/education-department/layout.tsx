@@ -1,4 +1,4 @@
-import { DashboardLayout } from "@/components/dashboard-layout";
+import { EducationDepartmentDashboardLayout } from "@/components/education-department/education-department-layout";
 
 export default function EducationDepartmentLayout({
   children,
@@ -6,6 +6,8 @@ export default function EducationDepartmentLayout({
   children: React.ReactNode;
 }) {
   return (
-    <DashboardLayout role="education-department">{children}</DashboardLayout>
+    <EducationDepartmentDashboardLayout>
+      {children}
+    </EducationDepartmentDashboardLayout>
   );
 }
