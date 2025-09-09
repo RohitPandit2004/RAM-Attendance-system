@@ -3,10 +3,11 @@
 
 import React, { useState, useRef } from "react";
 import Link from "next/link";
-import { HelpCircle, LogOut, Download, Loader2 } from "lucide-react";
+import { LogOut, Download, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
+import { InstructionsDialog } from "@/components/instructions-dialog";
 
 
 export default function EducationDepartmentLayout({
@@ -29,10 +30,7 @@ export default function EducationDepartmentLayout({
           <h2 className="text-lg font-bold font-headline">R . A . M</h2>
         </div>
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="sm" className="text-sm">
-            <HelpCircle className="mr-2 h-4 w-4" />
-            Instructions
-          </Button>
+          <InstructionsDialog role="education-department" />
           <Link href="/">
             <Button variant="outline" size="sm">
               <LogOut className="mr-2 h-4 w-4" />

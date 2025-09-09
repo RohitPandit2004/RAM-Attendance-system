@@ -2,10 +2,11 @@
 "use client";
 
 import Link from "next/link";
-import { HelpCircle, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
+import { InstructionsDialog } from "@/components/instructions-dialog";
 
 export function AdminDashboardLayout({
   children,
@@ -25,10 +26,7 @@ export function AdminDashboardLayout({
           <h2 className="text-lg font-bold font-headline">R . A . M</h2>
         </div>
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="sm" className="text-sm">
-            <HelpCircle className="mr-2 h-4 w-4" />
-            Instructions
-          </Button>
+          <InstructionsDialog role="admin" />
           <Link href="/">
             <Button variant="outline" size="sm">
               <LogOut className="mr-2 h-4 w-4" />
