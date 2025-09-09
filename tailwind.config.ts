@@ -65,6 +65,14 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        "profile-sidebar": {
+          DEFAULT: "hsl(var(--profile-sidebar-background))",
+          foreground: "hsl(var(--profile-sidebar-foreground))",
+        },
+        "profile-card": {
+          DEFAULT: "hsl(var(--profile-card-background))",
+          foreground: "hsl(var(--profile-card-foreground))",
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',

@@ -37,6 +37,10 @@
     --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 205 52% 28%;
     --sidebar-ring: 207 90% 54%;
+    --profile-sidebar-background: 205 60% 30%; /* Darker blue */
+    --profile-sidebar-foreground: 0 0% 98%; /* White */
+    --profile-card-background: 195 85% 55%; /* Lighter blue */
+    --profile-card-foreground: 0 0% 98%; /* White */
   }
 
   .dark {
@@ -72,6 +76,10 @@
     --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 205 52% 28%;
     --sidebar-ring: 207 90% 54%;
+    --profile-sidebar-background: 205 60% 30%; /* Darker blue */
+    --profile-sidebar-foreground: 0 0% 98%; /* White */
+    --profile-card-background: 195 85% 55%; /* Lighter blue */
+    --profile-card-foreground: 0 0% 98%; /* White */
   }
 }
 
