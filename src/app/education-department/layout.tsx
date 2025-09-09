@@ -2,15 +2,80 @@
 "use client";
 
 import Link from "next/link";
-import { HelpCircle, LogOut } from "lucide-react";
+import { HelpCircle, LogOut, Download, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { useState, useRef } from "react";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
+import { useToast } from "@/hooks/use-toast";
+
 
 export default function EducationDepartmentLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [isExporting, setIsExporting] = useState(false);
+  const dashboardRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
+
+  const handleExportPDF = () => {
+    if (!dashboardRef.current) {
+        toast({
+            variant: "destructive",
+            title: "Export Error",
+            description: "Could not find the dashboard content to export.",
+        });
+        return;
+    };
+
+    setIsExporting(true);
+    
+    html2canvas(dashboardRef.current, {
+        scale: 2,
+        useCORS: true,
+    }).then((canvas) => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const canvasWidth = canvas.width;
+        const canvasHeight = canvas.height;
+        const ratio = canvasWidth / canvasHeight;
+        const width = pdfWidth;
+        let height = width / ratio;
+
+        if (height > pdfHeight) {
+            height = pdfHeight;
+        }
+
+        let position = 0;
+        
+        pdf.addImage(imgData, 'PNG', 0, position, width, height);
+        let heightLeft = canvas.height * (width / canvas.width) - pdfHeight;
+        
+        while (heightLeft > 0) {
+            position = -pdfHeight;
+            pdf.addPage();
+            pdf.addImage(imgData, 'PNG', 0, position, width, height);
+            heightLeft -= pdfHeight;
+        }
+
+        pdf.save(`school-dashboard-report.pdf`);
+        setIsExporting(false);
+    }).catch(err => {
+        console.error("Error exporting to PDF", err);
+        toast({
+            variant: "destructive",
+            title: "Export Error",
+            description: "Could not export the dashboard to PDF.",
+        });
+        setIsExporting(false);
+    });
+};
+
+
   return (
     <div className="flex min-h-screen w-full flex-col">
       <header className="sticky top-0 flex h-16 items-center justify-between border-b bg-background px-4 lg:px-6 gap-4 z-50">
@@ -28,6 +93,10 @@ export default function EducationDepartmentLayout({
             <HelpCircle className="mr-2 h-4 w-4" />
             Instructions
           </Button>
+          <Button onClick={handleExportPDF} disabled={isExporting} size="sm">
+            {isExporting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
+            Export to PDF
+          </Button>
           <Link href="/">
             <Button variant="outline" size="sm">
               <LogOut className="mr-2 h-4 w-4" />
@@ -36,7 +105,10 @@ export default function EducationDepartmentLayout({
           </Link>
         </div>
       </header>
-      <main className="flex-1 bg-muted/40 p-4 md:p-8">{children}</main>
+      <main className="flex-1 bg-muted/40 p-4 md:p-8">
+        {/* Pass the ref to the children */}
+        {children && React.cloneElement(children as React.ReactElement, { dashboardRef })}
+      </main>
     </div>
   );
 }
