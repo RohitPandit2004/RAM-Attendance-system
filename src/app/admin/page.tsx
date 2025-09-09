@@ -269,16 +269,131 @@ function EventUploading() {
   }
 
 function NewStudent() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Register New Student</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p>New student registration form will be shown here.</p>
-      </CardContent>
-    </Card>
-  );
+    const [dob, setDob] = useState<Date>();
+    return (
+        <Card>
+        <CardHeader>
+            <CardTitle>Register New Student</CardTitle>
+            <CardDescription>Fill out the form to register a new student.</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <form className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                        <Label htmlFor="student-name">Name</Label>
+                        <Input id="student-name" placeholder="Full Name" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="roll-no">Roll No.</Label>
+                        <Input id="roll-no" placeholder="Roll Number" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="father-name">Father's Name</Label>
+                        <Input id="father-name" placeholder="Father's Name" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="mother-name">Mother's Name</Label>
+                        <Input id="mother-name" placeholder="Mother's Name" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="contact">Contact</Label>
+                        <Input id="contact" type="tel" placeholder="Phone Number" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="adhar-number">Aadhar Number</Label>
+                        <Input id="adhar-number" placeholder="12-digit Aadhar Number" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="gender">Gender</Label>
+                        <Select>
+                            <SelectTrigger id="gender">
+                                <SelectValue placeholder="Select Gender" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="male">Male</SelectItem>
+                                <SelectItem value="female">Female</SelectItem>
+                                <SelectItem value="other">Other</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="dob">Date of Birth</Label>
+                        <Popover>
+                            <PopoverTrigger asChild>
+                            <Button
+                                variant={"outline"}
+                                className={cn(
+                                "w-full justify-start text-left font-normal",
+                                !dob && "text-muted-foreground"
+                                )}
+                            >
+                                <CalendarIcon className="mr-2 h-4 w-4" />
+                                {dob ? format(dob, "PPP") : <span>Pick a date</span>}
+                            </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0">
+                            <Calendar
+                                mode="single"
+                                selected={dob}
+                                onSelect={setDob}
+                                initialFocus
+                            />
+                            </PopoverContent>
+                        </Popover>
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="blood-group">Blood Group</Label>
+                         <Select>
+                            <SelectTrigger id="blood-group">
+                                <SelectValue placeholder="Select Blood Group" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(bg => (
+                                    <SelectItem key={bg} value={bg}>{bg}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="parent-email">Parent's Email</Label>
+                        <Input id="parent-email" type="email" placeholder="Parent's Email Address" />
+                    </div>
+                </div>
+
+                <div className="space-y-2">
+                    <Label htmlFor="address">Address</Label>
+                    <Textarea id="address" placeholder="Residential Address" />
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                        <Label htmlFor="username">Username</Label>
+                        <Input id="username" placeholder="Create a username" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="password">Password</Label>
+                        <Input id="password" type="password" placeholder="Create a password" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="class">Class</Label>
+                        <Select>
+                            <SelectTrigger id="class">
+                                <SelectValue placeholder="Select Class" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {Array.from({ length: 12 }, (_, i) => i + 1).map(grade => (
+                                    <SelectItem key={grade} value={String(grade)}>Class {grade}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+
+                <Button type="submit">Register Student</Button>
+            </form>
+        </CardContent>
+        </Card>
+    );
 }
 
 function NewTeacher() {
@@ -343,3 +458,5 @@ export default function AdminDashboard() {
     </div>
   );
 }
+
+    
