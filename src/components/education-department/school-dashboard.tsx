@@ -17,7 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { Progress } from "../ui/progress";
 import { Badge } from "../ui/badge";
 
-const InfoItem = ({ icon: Icon, title, value }: { icon: React.ElementType, title: string, value: string }) => (
+const InfoItem = ({ icon: Icon, title, value }: { icon: React.ElementType, title: string, value: string | number }) => (
     <div className="flex items-center gap-4">
         <Icon className="h-6 w-6 text-primary" />
         <div>
@@ -26,67 +26,6 @@ const InfoItem = ({ icon: Icon, title, value }: { icon: React.ElementType, title
         </div>
     </div>
 );
-
-const casteData = [
-    { name: 'SC', value: 18, color: 'hsl(var(--chart-1))' },
-    { name: 'ST', value: 12, color: 'hsl(var(--chart-2))' },
-    { name: 'OBC', value: 45, color: 'hsl(var(--chart-3))' },
-    { name: 'General', value: 25, color: 'hsl(var(--chart-4))' },
-];
-
-const academicPerformanceData = [
-    { grade: '1', score: 65 },
-    { grade: '2', score: 68 },
-    { grade: '3', score: 72 },
-    { grade: '4', score: 75 },
-    { grade: '5', score: 78 },
-    { grade: '6', score: 80 },
-    { grade: '7', score: 82 },
-    { grade: '8', score: 85 },
-    { grade: '9', score: 88 },
-    { grade: '10', score: 90 },
-];
-
-const attendanceData = [
-    { month: 'Jan', present: 95, absent: 5 },
-    { month: 'Feb', present: 92, absent: 8 },
-    { month: 'Mar', present: 90, absent: 10 },
-    { month: 'Apr', present: 96, absent: 4 },
-    { month: 'May', present: 88, absent: 12 },
-    { month: 'Jun', present: 91, absent: 9 },
-    { month: 'Jul', present: 93, absent: 7 },
-    { month: 'Aug', present: 94, absent: 6 },
-    { month: 'Sep', present: 95, absent: 5 },
-    { month: 'Oct', present: 97, absent: 3 },
-    { month: 'Nov', present: 96, absent: 4 },
-    { month: 'Dec', present: 98, absent: 2 },
-];
-
-const passFailData = [
-    { name: 'Pass', value: 85, color: 'hsl(var(--primary))' },
-    { name: 'Fail', value: 15, color: 'hsl(var(--destructive))' },
-];
-
-const teacherData = [
-    { name: 'Mr. Sharma', contact: '9876543210', attendance: 98 },
-    { name: 'Ms. Gupta', contact: '8765432109', attendance: 95 },
-    { name: 'Mr. Singh', contact: '7654321098', attendance: 99 },
-    { name: 'Mrs. Patel', contact: '6543210987', attendance: 92 },
-    { name: 'Dr. Verma', contact: '5432109876', attendance: 100 },
-];
-
-const financeData = [
-    { name: 'Allocated', value: 800000, color: 'hsl(var(--primary))'},
-    { name: 'Spent', value: 650000, color: 'hsl(var(--accent))' },
-];
-
-const costBreakdown = [
-    { category: 'Salaries', allocation: 400000, expenditure: 400000, status: 'Paid' },
-    { category: 'Infrastructure', allocation: 200000, expenditure: 150000, status: 'Paid' },
-    { category: 'Utilities', allocation: 50000, expenditure: 45000, status: 'Paid' },
-    { category: 'Events', allocation: 50000, expenditure: 25000, status: 'Pending' },
-    { category: 'Supplies', allocation: 100000, expenditure: 80000, status: 'Paid' },
-];
 
 export function SchoolDashboard({ school, studentSummary, isGenerating }: { school: School | null, studentSummary: string | null, isGenerating: boolean }) {
     if (!school) {
@@ -126,8 +65,8 @@ export function SchoolDashboard({ school, studentSummary, isGenerating }: { scho
                 <CardContent>
                     <ResponsiveContainer width="100%" height={250}>
                         <PieChart>
-                            <Pie data={casteData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={5}>
-                                {casteData.map((entry, index) => (
+                            <Pie data={school.casteData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={5}>
+                                {school.casteData.map((entry, index) => (
                                     <Cell key={`cell-${index}`} fill={entry.color} />
                                 ))}
                             </Pie>
@@ -144,7 +83,7 @@ export function SchoolDashboard({ school, studentSummary, isGenerating }: { scho
             </CardHeader>
             <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
-                    <LineChart data={academicPerformanceData}>
+                    <LineChart data={school.academicPerformanceData}>
                         <XAxis dataKey="grade" name="Grade" />
                         <YAxis unit="%" />
                         <Tooltip />
@@ -163,7 +102,7 @@ export function SchoolDashboard({ school, studentSummary, isGenerating }: { scho
                 </CardHeader>
                 <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
-                        <BarChart data={attendanceData}>
+                        <BarChart data={school.attendanceData}>
                             <XAxis dataKey="month" />
                             <YAxis />
                             <Tooltip />
@@ -194,8 +133,8 @@ export function SchoolDashboard({ school, studentSummary, isGenerating }: { scho
                 <CardContent>
                     <ResponsiveContainer width="100%" height={250}>
                         <PieChart>
-                            <Pie data={passFailData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={5}>
-                                {passFailData.map((entry, index) => (
+                            <Pie data={school.passFailData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={5}>
+                                {school.passFailData.map((entry, index) => (
                                     <Cell key={`cell-${index}`} fill={entry.color} />
                                 ))}
                             </Pie>
@@ -214,14 +153,14 @@ export function SchoolDashboard({ school, studentSummary, isGenerating }: { scho
                     <CardTitle>Key Statistics</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    <InfoItem icon={Users} title="Teacher-to-Student Ratio" value="1:31" />
-                    <InfoItem icon={AlertTriangle} title="Vacant Positions" value="9" />
+                    <InfoItem icon={Users} title="Teacher-to-Student Ratio" value={school.teacherStudentRatio} />
+                    <InfoItem icon={AlertTriangle} title="Vacant Positions" value={school.vacantPositions} />
                 </CardContent>
                  <CardHeader>
                     <CardTitle>AI-Generated Summary</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-sm text-muted-foreground">The school maintains a healthy teacher-student ratio. However, there are 9 vacant positions, primarily in STEM subjects, which may impact academic delivery if not filled soon.</p>
+                    <p className="text-sm text-muted-foreground">The school maintains a healthy teacher-student ratio. However, there are {school.vacantPositions} vacant positions, primarily in STEM subjects, which may impact academic delivery if not filled soon.</p>
                 </CardContent>
             </Card>
             <Card className="lg:col-span-2">
@@ -238,7 +177,7 @@ export function SchoolDashboard({ school, studentSummary, isGenerating }: { scho
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {teacherData.map(teacher => (
+                            {school.teacherData.map(teacher => (
                                 <TableRow key={teacher.name}>
                                     <TableCell>{teacher.name}</TableCell>
                                     <TableCell>{teacher.contact}</TableCell>
@@ -265,8 +204,8 @@ export function SchoolDashboard({ school, studentSummary, isGenerating }: { scho
                 <CardContent>
                      <ResponsiveContainer width="100%" height={300}>
                         <PieChart>
-                            <Pie data={financeData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={5}>
-                                {financeData.map((entry, index) => (
+                            <Pie data={school.financeData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={5}>
+                                {school.financeData.map((entry, index) => (
                                     <Cell key={`cell-${index}`} fill={entry.color} />
                                 ))}
                             </Pie>
@@ -291,7 +230,7 @@ export function SchoolDashboard({ school, studentSummary, isGenerating }: { scho
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {costBreakdown.map(item => (
+                            {school.costBreakdown.map(item => (
                                 <TableRow key={item.category}>
                                     <TableCell>{item.category}</TableCell>
                                     <TableCell>₹{item.allocation.toLocaleString()}</TableCell>
