@@ -9,6 +9,6 @@ export default function EducationDepartmentLayout({
   return (
     <EducationDepartmentDashboardLayout>
       {children}
-    </Education-department-dashboard-layout>
+    </EducationDepartmentDashboardLayout>
   );
 }
