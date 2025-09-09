@@ -397,16 +397,110 @@ function NewStudent() {
 }
 
 function NewTeacher() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Register New Teacher</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p>New teacher registration form will be shown here.</p>
-      </CardContent>
-    </Card>
-  );
+    const [dob, setDob] = useState<Date>();
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Register New Teacher</CardTitle>
+                <CardDescription>Fill out the form to register a new teacher.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <form className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-2">
+                            <Label htmlFor="teacher-name">Name</Label>
+                            <Input id="teacher-name" placeholder="Full Name" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="teacher-contact">Contact</Label>
+                            <Input id="teacher-contact" type="tel" placeholder="Phone Number" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="teacher-email">Email</Label>
+                            <Input id="teacher-email" type="email" placeholder="Email Address" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="teacher-qualification">Qualification</Label>
+                            <Input id="teacher-qualification" placeholder="e.g., M.Sc. Physics" />
+                        </div>
+                         <div className="space-y-2">
+                            <Label htmlFor="teacher-experience">Experience (in years)</Label>
+                            <Input id="teacher-experience" type="number" placeholder="e.g. 5" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="teacher-dob">Date of Birth</Label>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                <Button
+                                    variant={"outline"}
+                                    className={cn(
+                                    "w-full justify-start text-left font-normal",
+                                    !dob && "text-muted-foreground"
+                                    )}
+                                >
+                                    <CalendarIcon className="mr-2 h-4 w-4" />
+                                    {dob ? format(dob, "PPP") : <span>Pick a date</span>}
+                                </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-auto p-0">
+                                <Calendar
+                                    mode="single"
+                                    selected={dob}
+                                    onSelect={setDob}
+                                    initialFocus
+                                />
+                                </PopoverContent>
+                            </Popover>
+                        </div>
+                         <div className="space-y-2">
+                            <Label htmlFor="teacher-gender">Gender</Label>
+                            <Select>
+                                <SelectTrigger id="teacher-gender">
+                                    <SelectValue placeholder="Select Gender" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="male">Male</SelectItem>
+                                    <SelectItem value="female">Female</SelectItem>
+                                    <SelectItem value="other">Other</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="teacher-blood-group">Blood Group</Label>
+                            <Select>
+                                <SelectTrigger id="teacher-blood-group">
+                                    <SelectValue placeholder="Select Blood Group" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(bg => (
+                                        <SelectItem key={bg} value={bg}>{bg}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label htmlFor="teacher-address">Address</Label>
+                        <Textarea id="teacher-address" placeholder="Residential Address" />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-2">
+                            <Label htmlFor="teacher-username">Username</Label>
+                            <Input id="teacher-username" placeholder="Create a username" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="teacher-password">Password</Label>
+                            <Input id="teacher-password" type="password" placeholder="Create a password" />
+                        </div>
+                    </div>
+
+                    <Button type="submit">Register Teacher</Button>
+                </form>
+            </CardContent>
+        </Card>
+    );
 }
 
 function ClassPerformance() {
