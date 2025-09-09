@@ -11,7 +11,7 @@ import {
 import { SchoolDashboard } from "@/components/education-department/school-dashboard";
 import { School } from "@/lib/types";
 
-export default function EducationDepartmentDashboard({ selectedSchool, showDashboard }: { selectedSchool: School | null, showDashboard: boolean }) {
+export default function EducationDepartmentDashboard({ selectedSchool, showDashboard, studentSummary }: { selectedSchool: School | null, showDashboard: boolean, studentSummary: string | null }) {
 
   return (
     <div>
@@ -27,7 +27,7 @@ export default function EducationDepartmentDashboard({ selectedSchool, showDashb
                 </CardContent>
             </Card>
         ) : (
-            <SchoolDashboard school={selectedSchool} />
+            <SchoolDashboard school={selectedSchool} studentSummary={studentSummary} />
         )}
     </div>
   );

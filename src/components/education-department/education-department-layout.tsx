@@ -23,6 +23,7 @@ import {
 import { useState, Children, cloneElement, isValidElement } from "react";
 import { schoolData } from "@/lib/placeholder-data";
 import { School } from "@/lib/types";
+import { summarizeStudentData } from "@/ai/flows/summarize-student-data";
 
 
 export function EducationDepartmentDashboardLayout({
@@ -32,10 +33,14 @@ export function EducationDepartmentDashboardLayout({
 }) {
   const [showDashboard, setShowDashboard] = useState(false);
   const [selectedSchool, setSelectedSchool] = useState<School | null>(null);
+  const [studentSummary, setStudentSummary] = useState<string | null>(null);
 
-  const handleGenerateDashboard = () => {
+  const handleGenerateDashboard = async () => {
     if (selectedSchool) {
         setShowDashboard(true);
+        const summary = await summarizeStudentData({schoolName: selectedSchool.name});
+        setStudentSummary(summary.summary);
+
     } else {
         // Optionally, show a toast or message to select a school first.
         alert("Please select a school first.");
@@ -45,7 +50,7 @@ export function EducationDepartmentDashboardLayout({
   const childrenWithProps = Children.map(children, child => {
     if (isValidElement(child)) {
       // @ts-expect-error - selectedSchool and showDashboard are valid props
-      return cloneElement(child, { selectedSchool, showDashboard });
+      return cloneElement(child, { selectedSchool, showDashboard, studentSummary });
     }
     return child;
   });
