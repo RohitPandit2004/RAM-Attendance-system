@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Download, Info, Building, Users, UserCheck, UserX, Search } from "lucide-react";
+import { Download, Info, Building, Users, UserCheck, UserX, Search, LogOut } from "lucide-react";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
@@ -52,6 +52,12 @@ export function EducationDepartmentDashboardLayout({
             <Info className="mr-2 h-4 w-4" />
             Instructions
           </Button>
+          <Link href="/">
+            <Button variant="outline" size="sm">
+              <LogOut className="mr-2 h-4 w-4" />
+              Logout
+            </Button>
+          </Link>
         </div>
       </header>
       <main className="flex-1 p-6 space-y-6">
