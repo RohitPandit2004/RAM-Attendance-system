@@ -9,6 +9,13 @@ const loginSchema = z.object({
   password: z.string().min(1, "Password is required"),
 });
 
+const userCredentials: Record<string, { password: string; role: string }> = {
+  stud001: { password: "1212", role: "student" },
+  teach001: { password: "3434", role: "teacher" },
+  admin001: { password: "5656", role: "admin" },
+  edu001: { password: "7878", role: "education-department" },
+};
+
 export async function handleLogin(prevState: any, formData: FormData) {
   const validatedFields = loginSchema.safeParse(
     Object.fromEntries(formData.entries())
@@ -22,31 +29,19 @@ export async function handleLogin(prevState: any, formData: FormData) {
   
   const { username, password } = validatedFields.data;
 
-  if (password !== "1234") {
+  const user = userCredentials[username];
+
+  if (!user) {
+    return {
+      message: "Invalid username.",
+    };
+  }
+
+  if (user.password !== password) {
     return {
       message: "Invalid password.",
     };
   }
 
-  let role: string;
-  switch (username) {
-    case "stud001":
-      role = "student";
-      break;
-    case "teach001":
-      role = "teacher";
-      break;
-    case "admin001":
-      role = "admin";
-      break;
-    case "edu001":
-      role = "education-department";
-      break;
-    default:
-      return {
-        message: "Invalid username.",
-      };
-  }
-
-  redirect(`/${role}`);
+  redirect(`/${user.role}`);
 }
