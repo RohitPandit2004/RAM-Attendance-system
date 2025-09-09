@@ -20,13 +20,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Avatar, AvatarFallback } from "../ui/avatar";
+import { useState } from "react";
+import { SchoolDashboard } from "./school-dashboard";
+
 
 export function EducationDepartmentDashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [showDashboard, setShowDashboard] = useState(false);
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
        <header className="sticky top-0 flex h-16 items-center justify-between border-b bg-background px-6 gap-4 z-50">
@@ -131,11 +134,11 @@ export function EducationDepartmentDashboardLayout({
                 <SelectItem value="school3">Mountain View Academy</SelectItem>
               </SelectContent>
             </Select>
-            <Button className="w-full bg-primary/80 hover:bg-primary">Generate Dashboard</Button>
+            <Button className="w-full bg-primary/80 hover:bg-primary" onClick={() => setShowDashboard(true)}>Generate Dashboard</Button>
           </div>
         </div>
-
-        {children}
+        
+        { !showDashboard ? children : <SchoolDashboard /> }
       </main>
     </div>
   );
