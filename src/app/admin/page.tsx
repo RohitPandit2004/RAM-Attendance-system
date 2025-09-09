@@ -28,6 +28,7 @@ import { CalendarIcon, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { Bar, BarChart, CartesianGrid, Legend, Rectangle, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 type Event = {
   id: number;
@@ -503,30 +504,83 @@ function NewTeacher() {
     );
 }
 
+const CustomTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="p-2 bg-white border rounded shadow-lg">
+          <p className="font-bold">Performance</p>
+          <p className="text-sm text-gray-700">{`Avg. Marks (%): ${payload[0].value}`}</p>
+          <p className="text-sm text-gray-700">{`Attendance (%): ${payload[1].value}`}</p>
+        </div>
+      );
+    }
+  
+    return null;
+  };
+
 function ClassPerformance() {
-  const [selectedClass, setSelectedClass] = useState("1");
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Class Performance</CardTitle>
-        <CardDescription>Select a class to view its performance.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Select value={selectedClass} onValueChange={setSelectedClass}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Select Class" />
-          </SelectTrigger>
-          <SelectContent>
-            {Array.from({ length: 10 }, (_, i) => i + 1).map((grade) => (
-              <SelectItem key={grade} value={String(grade)}>
-                Class {grade}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </CardContent>
-    </Card>
-  );
+    const [selectedClass, setSelectedClass] = useState("5");
+    const [performanceData, setPerformanceData] = useState([{
+        name: `Class ${selectedClass}`,
+        marks: 88,
+        attendance: 91,
+    }]);
+
+    useEffect(() => {
+        // Mock data generation
+        setPerformanceData([{
+            name: `Class ${selectedClass}`,
+            marks: Math.floor(Math.random() * (95 - 60 + 1)) + 60, // Random marks between 60 and 95
+            attendance: Math.floor(Math.random() * (100 - 75 + 1)) + 75, // Random attendance between 75 and 100
+        }]);
+    }, [selectedClass]);
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Class-wise Performance</CardTitle>
+                <CardDescription>
+                    Comparison of average marks and attendance for Class {selectedClass}.
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <Select value={selectedClass} onValueChange={setSelectedClass}>
+                    <SelectTrigger className="w-[180px]">
+                        <SelectValue placeholder="Select Class" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {Array.from({ length: 10 }, (_, i) => i + 1).map((grade) => (
+                            <SelectItem key={grade} value={String(grade)}>
+                                Class {grade}
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+
+                <div className="h-[400px] w-full p-4">
+                    <ResponsiveContainer>
+                        <BarChart
+                            data={performanceData}
+                            margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
+                        >
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                            <XAxis dataKey="name" tickLine={false} axisLine={false} />
+                            <YAxis
+                                tickFormatter={(value) => `${value}%`}
+                                domain={[0, 100]}
+                                tickLine={false}
+                                axisLine={false}
+                            />
+                            <Tooltip content={<CustomTooltip />} cursor={{ fill: 'transparent' }} />
+                            <Legend iconType="square" />
+                            <Bar dataKey="marks" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} barSize={60} name="Avg. Marks (%)" />
+                            <Bar dataKey="attendance" fill="hsl(var(--chart-3))" radius={[4, 4, 0, 0]} barSize={60} name="Attendance (%)" />
+                        </BarChart>
+                    </ResponsiveContainer>
+                </div>
+            </CardContent>
+        </Card>
+    );
 }
 
 
