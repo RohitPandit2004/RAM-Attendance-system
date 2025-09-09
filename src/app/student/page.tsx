@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import {
@@ -135,7 +134,7 @@ export default function StudentDashboard() {
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <Tabs defaultValue="attendance" className="space-y-4">
-        <TabsList>
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-auto">
           <TabsTrigger value="attendance">Attendance</TabsTrigger>
           <TabsTrigger value="events">Events</TabsTrigger>
           <TabsTrigger value="homework">Homework</TabsTrigger>

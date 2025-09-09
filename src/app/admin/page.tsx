@@ -143,7 +143,7 @@ function EventUploading() {
     const saveEvents = (updatedEvents: Event[]) => {
       try {
         localStorage.setItem(storageKey, JSON.stringify(updatedEvents));
-      } catch (error) {
+      } catch (error)        {
         console.error("Failed to save events to localStorage", error);
         toast({
           variant: "destructive",
@@ -312,7 +312,7 @@ export default function AdminDashboard() {
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <Tabs defaultValue="student-attendance" className="space-y-4">
-        <TabsList className="grid w-full grid-cols-3 md:grid-cols-6 h-auto">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-6 h-auto">
           <TabsTrigger value="student-attendance">Student Attendance</TabsTrigger>
           <TabsTrigger value="teacher-attendance">Teacher Attendance</TabsTrigger>
           <TabsTrigger value="event-uploading">Event Uploading</TabsTrigger>
@@ -343,5 +343,3 @@ export default function AdminDashboard() {
     </div>
   );
 }
-
-    

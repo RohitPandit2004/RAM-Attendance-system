@@ -2,10 +2,11 @@
 "use client";
 
 import Link from "next/link";
-import { HelpCircle, LogOut } from "lucide-react";
+import { HelpCircle, LogOut, PanelLeft } from "lucide-react";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 function AdminProfile() {
   const admin = {
@@ -71,7 +72,18 @@ export function AdminDashboardLayout({
       <div className="flex flex-1 flex-col">
         <header className="flex h-14 items-center justify-between border-b bg-background px-4 lg:px-6 gap-4">
           <div className="flex items-center gap-2">
-             <Image src="https://i.postimg.cc/PqYtvH6M/upscalemedia-transformed.png" alt="RAM Logo" width={32} height={32} />
+            <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="outline" size="icon" className="md:hidden">
+                    <PanelLeft className="h-5 w-5" />
+                    <span className="sr-only">Toggle navigation menu</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="p-0">
+                    <AdminProfile />
+                </SheetContent>
+            </Sheet>
+            <Image src="https://i.postimg.cc/PqYtvH6M/upscalemedia-transformed.png" alt="RAM Logo" width={32} height={32} />
             <h2 className="text-lg font-bold font-headline">R . A . M</h2>
           </div>
           <div className="flex items-center gap-4">
